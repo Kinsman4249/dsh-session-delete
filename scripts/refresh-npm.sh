@@ -28,7 +28,7 @@ cleanup() { rm -rf "$TMP" "$TMP/keep"; }
 trap cleanup EXIT
 mkdir -p "$TMP/keep"
 
-KEEP_PATHS=(AGENTS.md UPSTREAM.md patches scripts .gitignore pnpm-workspace.yaml)
+KEEP_PATHS=(AGENTS.md UPSTREAM.md CHANGELOG.md patches scripts .gitignore pnpm-workspace.yaml)
 
 npm pack "$PKG@$NEW_VERSION" --pack-destination "$TMP"
 TGZ="$(ls "$TMP"/*.tgz)"
@@ -43,7 +43,7 @@ done
 
 for entry in $(ls -A); do
   case "$entry" in
-    .git|AGENTS.md|UPSTREAM.md|patches|scripts|.gitignore|pnpm-workspace.yaml) ;;
+    .git|AGENTS.md|UPSTREAM.md|CHANGELOG.md|patches|scripts|.gitignore|pnpm-workspace.yaml) ;;
     *) rm -rf "$entry" ;;
   esac
 done
