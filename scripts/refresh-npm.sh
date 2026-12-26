@@ -42,10 +42,8 @@ for p in "${KEEP_PATHS[@]}"; do
 done
 
 for entry in $(ls -A); do
-  case "$entry" in
-    .git|AGENTS.md|UPSTREAM.md|CHANGELOG.md|patches|scripts|.gitignore|pnpm-workspace.yaml) ;;
-    *) rm -rf "$entry" ;;
-  esac
+  [ "$entry" = ".git" ] && continue
+  rm -rf "$entry"
 done
 
 cp -a "$TMP/package/." .
