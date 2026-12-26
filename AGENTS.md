@@ -25,7 +25,10 @@ Do not auto-update from npm. Refresh only when a DSH update causes an incompatib
 
 Supply chain:
 - Pin exact versions; keep pnpm-lock.yaml.
-- Review install/build scripts.
+- Review install/build scripts and all third-party code for malicious code
+  before the first run.
+- Check the code for malware every time a new version is downloaded from npm,
+  git, or any other source, before running it.
 - Never run an automatic latest update.
 
 Boundaries:
