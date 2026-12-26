@@ -3,6 +3,7 @@
  * 这些是 adapter 的实现细节，不是端口面；`host-adapter.ts` 只负责把它们绑成 `HostPort`。
  */
 import { type HostCtxLike, type ProjectionRead, type SessionHeaderLike, type SessionQueryLike } from './host-mirror.js';
+import { type OwnershipNode } from '../../services/domain/closure.js';
 import { type SubagentMember } from './host-identity-port.js';
 import type { CachedSessionRow, CachedSessionRowsPolicy, CorpusEvent } from './host-corpus-port.js';
 /** {@link HostCorpusPort.subagentMembersOf} 的那一次 BFS：这里只负责问宿主，某个根的后代闭包由纯部件的 `closureOf` 在交回的索引上收
@@ -50,7 +51,9 @@ export declare function collectSessionHeaders(host: HostCtxLike, ids: readonly s
 includeSizes?: boolean): Promise<SessionCollection>;
 /** 采集面 → 行投影（`cachedSessionRows` 与批快照共用）：逐行投影读只降级该行，不失败整批。 */
 export declare function projectCollectedRows(collected: ReadonlyMap<string, CollectedSession>, projection: ProjectionRead): CachedSessionRow[];
-/** 全量 header → 请求父的后代闭包：判据与 `subagentMembersOf` 的 BFS 同源（只有 `origin:'subagent'` 进组，
+/** 全量 header → 请求父的后代闭包：判据与 `subagentMembersOf` 的 BFS 同源（只有 `origin:'subagent' | 'side'` 进组，
  *  父键按 bare 归一，空 id / 空父跳过）；`closureOf` 负责传递闭包、防环与首见去重。 */
 export declare function membersFromCollected(collected: ReadonlyMap<string, CollectedSession>, parentIds: readonly string[]): Record<string, readonly SubagentMember[]>;
+/** 全量 header → 有效归属判定所需的最小节点列表：与 `projectCollectedRows` / `membersFromCollected` 共用同一份采集结果。 */
+export declare function ownershipFromCollected(collected: ReadonlyMap<string, CollectedSession>): OwnershipNode[];
 export {};

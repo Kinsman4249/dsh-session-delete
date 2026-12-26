@@ -71,8 +71,10 @@ export declare function activityOf(lastPromptAt: number | undefined, createdAt: 
 /** 行身份那几格：回退路径与冷标题补读共用（项目目录与子会话标记不从行事实里推）。 */
 export interface RowIdentity {
     readonly sessionId: string;
+    readonly parentSessionId?: string;
     readonly projectDir: string;
     readonly subagent: boolean;
+    readonly side?: boolean;
     readonly createdAt?: number;
 }
 /** 身份 + 统一行事实 → 缓存行形：`prompt` 来源才落 `lastPromptAt`，其余格原样投影。

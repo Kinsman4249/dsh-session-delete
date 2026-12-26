@@ -1,4 +1,4 @@
-/** 详情壳与对话块共用的版面常量。工作步骤的对齐、响应式布局与交互样式见 layout.css。 */
+/** 详情壳与对话块共用的版面常量。工作步骤的对齐、响应式布局与交互样式见 layout-*.css。 */
 import type { CSSProperties } from 'react';
 export declare const JUMP_MISSING: CSSProperties;
 export declare const SHELL: CSSProperties;

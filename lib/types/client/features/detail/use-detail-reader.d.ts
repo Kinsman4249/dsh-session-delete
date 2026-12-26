@@ -26,7 +26,7 @@ export type DetailState<S, D> = {
     detail: D;
 };
 export interface DetailReaderInput<S, D extends DetailBody> {
-    readonly fetch: (id: string, before?: number) => Promise<RemoteOutcome<D>>;
+    readonly fetch: (id: string, before?: number, signal?: AbortSignal) => Promise<RemoteOutcome<D>>;
     readonly ledger: DetailLedger<D>;
     readonly subject: S | null;
     /** 主体的身份（回收站 = 条目 id；归档 = 会话 id）。 */

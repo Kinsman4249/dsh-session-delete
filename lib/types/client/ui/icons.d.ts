@@ -1,6 +1,6 @@
 /**
  * 与 dsh-novel 共用的图标在各自的 ui/icons.tsx 保存一份，保持相同的路径、笔宽与端点。
- * 16 / 20 格图标除**九枚自绘字形**（恢复箭头、开盖垃圾桶、检索放大镜、多选两态、排序三态、目录列表）外逐条抄自
+ * 16 / 20 格图标除**十枚自绘字形**（恢复箭头、开盖垃圾桶、检索放大镜、多选两态、排序三态、目录列表、导入）外逐条抄自
  * `@deepseek-ai/dsh-client-ui-primitives` 的明文产物（出处与改写规则见 `ui.css` 头注）。
  *
  * 只留本插件用到的：垃圾桶（常规与开盖）、警示、文件夹（开盖填充 / 闭盒描边）、**实心三角**（分组头悬停时的
@@ -10,7 +10,7 @@
  * 官方每个字形自带自己的格子：多数 16×16，`unarchive-outline` 是 20×20（官方默认 `size` 也跟着格子走），
  * 所以共用外框 `IconFrame` 的 `viewBox` 可覆盖，默认仍是 16×16。
  *
- * **九枚自绘字形**：
+ * **十枚自绘字形**：
  * - `IconRestoreOutlineRegular`（回收站行的「恢复」）：官方 `unarchive-outline` 说的是
  *   "从归档里放出来"，对"把删掉的会话放回去"不表意、轮廓又与归档动作的"箱子"太近，`refresh-outline`
  *   （顺时针圆箭头）读起来是"刷新"。归档档的「解除归档」则正用官方 `unarchive-outline`——宿主工作区行的
@@ -26,6 +26,7 @@
  *   上箭头 / 小文件夹；字形跟当前排序方式（文件夹 / 时间倒序 / 时间正序）。
  * - `IconListOutlineRegular`（窄面板里打开提问目录的药丸）：官方集里没有列表字形，按同一 16×16 / 1px
  *   描边自绘「三行圆点 + 横线」。不带走序箭头——与排序三态同形会让读者以为那也是一颗排序钮。
+ * - `IconImportOutlineRegular`（回收站工具行「导入清单」）：托盘 + 向下落入箭头，沿用同一 16×16 / 1px 描边。
  *
  * 两条与官方实现的差异（都是减法，不是改写）：
  * - 只暴露 `size`：调用处只传 `size`，不摊开官方整个图标 API。
@@ -54,6 +55,8 @@ export declare function IconCheckOutlineRegular({ size }: IconProps): ReactEleme
 export declare function IconCopyOutlineRegular({ size }: IconProps): ReactElement;
 /** 提问目录的药丸：**本插件自绘**的列表字形（16×16 / 1px；三行「圆点 + 横线」）。 */
 export declare function IconListOutlineRegular({ size }: IconProps): ReactElement;
+/** 导入清单：**本插件自绘**的导入字形（16×16 / 1px；托盘 + 向下落入箭头）。 */
+export declare function IconImportOutlineRegular({ size }: IconProps): ReactElement;
 /** 分组头：展开时（官方 `IconFolderOpenRegular`，16×16；开盖那一片带 0.16 透明度）。 */
 export declare function IconFolderOpenRegular({ size }: IconProps): ReactElement;
 /** 分组头：收起时（官方 `IconFolderCloseRegular`，16×16）。 */

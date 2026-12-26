@@ -16,11 +16,13 @@ export interface GroupIndex {
     readonly byId: ReadonlyMap<string, TrashEntry>;
     readonly kidsByParent: ReadonlyMap<string, readonly TrashEntry[]>;
 }
+/** 同一份索引上找这一行在回收站露面的组根。父行缺失或自身也是孩子时，这一行单独露面。 */
+export declare function visibleRoot(index: GroupIndex, row: TrashEntry): TrashEntry;
 /** 把一份快照索引一次：`byId` 第一行胜（清册是存储域主键 KV，id 应唯一；首行胜与前实现的后者胜只在这类
  *  不可达输入上不同，`visibleGroups` / `rootIdOf` 共用这一份）。 */
 export declare function indexGroups(rows: readonly TrashEntry[]): GroupIndex;
 /**
- * 清单露面的一行 = 组根，按清册原序。孩子折进根那一行（宿主的客户端本来就把 `origin:"subagent"` 的行整排藏了 ⇒ 单列会冒出一堆点不到的行）。
+ * 清单露面的一行 = 组根，按清册原序。孩子折进根那一行（宿主的客户端本来就把 `origin:"subagent"` / `"side"` 的行藏了 ⇒ 单列会冒出一堆点不到的行）。
  * 折不进去的那两种孩子（父行不在 / 父行自己也是孩子）**自己站出来占一行**——`visibleGroups` 与 `groupOf` 共用这条判据。
  */
 export declare function visibleGroups(rows: readonly TrashEntry[]): TrashGroupView[];

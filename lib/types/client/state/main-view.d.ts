@@ -27,8 +27,14 @@ export declare function bindMainView(ctx: ClientContextLike): void;
 /** 测试专用：默认场景的主视图现场归零（记忆清空、在等的重开作废）。 */
 export declare function resetMainView(): void;
 /** 删除成功后调用（默认场景）：当前主视图若在这批里，把它关掉并记下。 */
-export declare function afterDelete(sessionIds: readonly string[]): void;
+export declare function afterDelete(sessionIds: readonly string[], scene?: {
+    readonly mainView: MainViewScene;
+}): void;
 /** 撤销恢复成功后调用（默认场景）：重开我们自己关掉的会话。 */
-export declare function afterRestore(sessionIds: readonly string[]): void;
+export declare function afterRestore(sessionIds: readonly string[], scene?: {
+    readonly mainView: MainViewScene;
+}): void;
 /** 面板恢复后遗忘（默认场景）：只忘、不重开。 */
-export declare function forgetMainView(sessionIds: readonly string[]): void;
+export declare function forgetMainView(sessionIds: readonly string[], scene?: {
+    readonly mainView: MainViewScene;
+}): void;

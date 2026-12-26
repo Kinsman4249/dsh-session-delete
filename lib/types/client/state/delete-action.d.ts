@@ -5,6 +5,8 @@ export interface DeleteActionRequest extends PickItem {
 }
 export interface DeleteActionScene {
     request(input: PickItem): void;
+    /** 认领一次请求：每个请求对象只能被认领一次（跨组件重挂载仍只生效一次）。 */
+    claim(expected: DeleteActionRequest): boolean;
     clear(expected: DeleteActionRequest): void;
     use(): DeleteActionRequest | null;
     reset(): void;

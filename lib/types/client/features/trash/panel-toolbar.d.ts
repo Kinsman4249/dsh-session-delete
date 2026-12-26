@@ -1,11 +1,11 @@
 /**
- * 两档工具行的**唯一内容**：检索框、排序开关、折叠/多选开关。检索框在多选态也
+ * 两档工具行的**唯一内容**：检索框、回收站的清单导入、排序开关、折叠/多选开关。检索框在多选态也
  * 留着——筛选是清单的一种读法，不是另一套「批量心智」，用户要能边搜边勾；「全选」三态框住底部批量条。
  *
  * 容器不在这里：工具行是 `PanelTabFrame` 的槽位，包一层自宽 flex 会按内容宽收缩、检索框拿不到 240px
  * basis（2026-12-02 真机反馈的「走形」）。这里只交内容片段。
  */
-import type { ReactElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import type { Translate } from '../../lib/copy.js';
 import type { SearchInputRef } from '../search/index.js';
 import type { ListSortMode } from '../../ui/trash-view.js';
@@ -18,6 +18,7 @@ export interface PanelToolbarSelection {
     toggleAllGroups(): void;
 }
 export interface PanelToolbarProps {
+    readonly importAction?: ReactNode;
     readonly selection: PanelToolbarSelection;
     readonly sortMode: ListSortMode;
     readonly onSelectSort: (mode: ListSortMode) => void;
@@ -30,4 +31,4 @@ export interface PanelToolbarProps {
     readonly selectDisabled: boolean;
     readonly t: Translate;
 }
-export declare function PanelToolbar({ selection, sortMode, onSelectSort, searchQuery, onSearchQuery, searchInputRef, collapseDisabled, selectDisabled, t, }: PanelToolbarProps): ReactElement;
+export declare function PanelToolbar({ importAction, selection, sortMode, onSelectSort, searchQuery, onSearchQuery, searchInputRef, collapseDisabled, selectDisabled, t, }: PanelToolbarProps): ReactElement;

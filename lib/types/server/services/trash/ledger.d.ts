@@ -20,16 +20,28 @@
 import type { FsPort, FsReconcilePort } from '../../adapters/ports/fs-port.js';
 import type { TrashEntry } from './entry.js';
 import type { ManifestPort } from './manifest.js';
+export interface ReconcileRestoreHooks {
+    /** 中断恢复的目录已回 sessions/，先补挂缺失的工作区归属，成功后再摘清册行。 */
+    readonly recover: (entry: TrashEntry) => Promise<void>;
+    /** 补完并摘行成功后的批量在场通告（摘行先于通告，一次批量发完避免逐条扫宿主全表）。 */
+    readonly announce?: (sessionIds: readonly string[]) => Promise<void>;
+}
 export interface ReconcileDeps {
     fs: FsReconcilePort;
     manifest: ManifestPort;
     home: string;
+    /** 恢复半途崩溃的补完与摘行后通告钩子。 */
+    restore?: ReconcileRestoreHooks;
+    /** 对账摘行成功后的离场通知钩子（同进程内供清单码与待批准操作失效）。 */
+    onRemoved?: (ids: readonly string[]) => void;
 }
 export interface TrashLedger extends Pick<ManifestPort, 'add' | 'addMany' | 'remove' | 'removeMany' | 'beginBatch'> {
     /** 真相读：先对账、再交行。`/list`、`/empty` 与写动词都认这一条。 */
     list(): Promise<TrashEntry[]>;
     /** raw 索引快照：**不对账、不写行**。只给声明为 pure 的读面；要知道"此刻真有的一切"用 `list()`。 */
     raw(): Promise<TrashEntry[]>;
+    /** 订阅清册行离场事件（恢复、永久删除、清空、批摘与对账摘行在落盘后都会通知）；返回取消订阅函数。 */
+    onRemoved?(listener: (ids: readonly string[]) => void): () => void;
 }
 /** 回收站根下每个条目目录对应的保护面候选会话 id（原始目录段与解码后的 id 都算，去重；认不出的外人目录跳过）。
  *  **目录是外部真相**：手工搬入、崩溃半途或对账认不出的条目还没有清册行，保护面仍要按目录名认这条会话；
@@ -37,4 +49,4 @@ export interface TrashLedger extends Pick<ManifestPort, 'add' | 'addMany' | 'rem
 export declare function listTrashDirSessionIds(fs: Pick<FsPort, 'exists' | 'listDirs'>, home: string): Promise<string[]>;
 /** 对账并回清单——**返回的就是修好之后的那份**（与 `manifest.list()` 同序：最近删除在前）。 */
 export declare function reconcileTrash(deps: ReconcileDeps, retry?: Map<string, TrashEntry>): Promise<TrashEntry[]>;
-export declare function createTrashLedger(raw: ManifestPort, fs: FsPort, home: string): TrashLedger;
+export declare function createTrashLedger(raw: ManifestPort, fs: FsPort, home: string, restore?: ReconcileRestoreHooks): TrashLedger;

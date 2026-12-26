@@ -6,6 +6,7 @@
  */
 import { type RefObject } from 'react';
 import type { TrashDetailBlockWire, TrashDetailPromptWire } from '../../../shared/wire.js';
+import { type ClientStore } from '../../state/value-store.js';
 /** 一次跳转最多连续补多少页（每页 30 块）：防「点最老那句」把一次点击变成几十个串行请求。 */
 export declare const JUMP_PAGE_LIMIT = 20;
 /** 跳转落位时目标行离滚动容器顶的距离（px）：标题区已固定在滚动容器外，正文只需自身顶留白。 */
@@ -15,7 +16,8 @@ export declare const JUMP_SCROLL_MARGIN_PX = 18;
 export declare const ACTIVE_EDGE_PX = 68;
 export type OutlineNotice = 'tooFar';
 export interface OutlineHandle {
-    readonly activeId: string | null;
+    /** 当前那句的可订阅单元：正文滚动只通知订阅它的目录组件，不把详情帧 / 面板根拖进重渲染。 */
+    readonly activeId: ClientStore<string | null>;
     readonly busyId: string | null;
     readonly notice: OutlineNotice | null;
     /** 点一条：已加载直接滚过去，没加载就补页到它进窗。 */

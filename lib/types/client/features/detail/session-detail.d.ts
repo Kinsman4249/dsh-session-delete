@@ -1,7 +1,9 @@
-import { type Translate } from '../../lib/copy.js';
-import { type DetailFrame } from './use-detail-frame.js';
+import type { Translate } from '../../lib/copy.js';
+import type { DetailFrame } from './use-detail-frame.js';
+import { type DetailInfoRow } from './session-info-modal.js';
+export type { DetailInfoRow } from './session-info-modal.js';
 import { type SubagentList } from './subagent-section.js';
-import { type SessionDetailWire } from '../../../shared/wire.js';
+import type { SessionDetailWire } from '../../../shared/wire.js';
 /** 详情的导航面（孩子视图的开与回）：类型定义在这里（控制器 `import type` 避免环）；孩子一律按 id 交接。 */
 export interface DetailNav {
     /** 只在主体是清单选中那条时交出（单级判据，唯一实现）。 */
@@ -13,13 +15,6 @@ export interface DetailNav {
         readonly title: string;
         readonly onBack: () => void;
     };
-}
-/** 信息表的一行：标签 + 值（`title` 只在原文值得展开时给，不给就没有悬停提示；`code` 走等宽样式）。 */
-export interface DetailInfoRow {
-    readonly label: string;
-    readonly value: string;
-    readonly title?: string;
-    readonly code?: boolean;
 }
 /**
  * 「在完整详情中打开」的目标：命中的那条消息的时间戳（块上带同一个 `time`）与查询串（同一毫秒里有多块时按文字挑）。

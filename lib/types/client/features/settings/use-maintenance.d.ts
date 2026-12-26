@@ -6,7 +6,7 @@ import { type FilterMoveView } from './use-filter-move.js';
 import { type MaintenanceSectionView } from './use-maintenance-section.js';
 import { type ProjectionWarmView } from './use-projection-warm.js';
 /** 维护面需要的远程面：三段孤儿检查清理 + 按条件筛选预览 + 批量写与进度认领。 */
-export type MaintenanceDeps = Pick<SessionDeleteRemote, 'scanOrphans' | 'applyOutcomes' | 'scanAttachmentOrphans' | 'cleanAttachmentOrphans' | 'scanProjectionCacheOrphans' | 'cleanProjectionCacheOrphans' | 'filterPreview' | 'progress' | 'warmProjectionCache'>;
+export type MaintenanceDeps = Pick<SessionDeleteRemote, 'capabilities' | 'scanOrphans' | 'applyOutcomes' | 'scanAttachmentOrphans' | 'cleanAttachmentOrphans' | 'scanProjectionCacheOrphans' | 'cleanProjectionCacheOrphans' | 'filterPreview' | 'progress' | 'warmProjectionCache'>;
 /** 投影缓存段只吃这两格读/写面：栏目按这个窄面接。 */
 export type ProjectionSectionDeps = Pick<SessionDeleteRemote, 'scanProjectionCacheOrphans' | 'cleanProjectionCacheOrphans'>;
 /** 孤儿会话段只吃这两格：`/orphans` 读与 `orphan-clean` 写。 */

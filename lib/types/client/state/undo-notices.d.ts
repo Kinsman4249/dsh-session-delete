@@ -67,21 +67,24 @@ export interface UndoNoticeScene {
     reset(): void;
 }
 export declare function createUndoNoticeScene(): UndoNoticeScene;
-export declare function publishUndoNotice(input: UndoInput<'one'>): void;
-export declare function publishUndoBatchNotice(input: UndoInput<'batch'>): void;
+type UndoSceneLike = {
+    readonly undo: UndoNoticeScene;
+};
+export declare function publishUndoNotice(input: UndoInput<'one'>, scene?: UndoSceneLike): void;
+export declare function publishUndoBatchNotice(input: UndoInput<'batch'>, scene?: UndoSceneLike): void;
 /** 整条横幅不再留（默认场景）。清空回收站不走这里：它按发起时名单调 `dismissUndoNotice`。 */
-export declare function clearUndoNotice(): void;
-export declare function dismissUndoNotice(entryIds: readonly string[]): void;
+export declare function clearUndoNotice(scene?: UndoSceneLike): void;
+export declare function dismissUndoNotice(entryIds: readonly string[], scene?: UndoSceneLike): void;
 /** 供组件订阅当前横幅（生产走 Provider 的那一份；测试无 Provider 回退默认场景）。 */
 export declare function useUndoNotice(): UndoNotice | null;
 export declare function useUndoFailure(): UndoFailureNotice | null;
-export declare function clearUndoFailure(): void;
+export declare function clearUndoFailure(scene?: UndoSceneLike): void;
 /** 提示停留时长。**6 秒** 定死在本行（比 Toast 默认的 3 秒长）——别处只引用本行，不抄这个数。 */
 export declare const UNDO_HOLD_MS = 6000;
-export declare function ownsNotice(current: UndoNotice): boolean;
-export declare function failNotice(current: UndoNotice, message: string): void;
+export declare function ownsNotice(current: UndoNotice, scene?: UndoSceneLike): boolean;
+export declare function failNotice(current: UndoNotice, message: string, scene?: UndoSceneLike): void;
 /** 裸失败提示（无落点横幅的失败）：拖放被拒、单条移入失败、批量全失败直接上屏。 */
-export declare function publishFailureNotice(message: string): void;
+export declare function publishFailureNotice(message: string, scene?: UndoSceneLike): void;
 /** 批量失败原文的唯一拼法（按出现序去重，用 ` · ` 拼接；无失败回 `undefined`）。 */
 export declare function formatBatchFailureReasons(failures: ReadonlyMap<string, string>): string | undefined;
 export {};

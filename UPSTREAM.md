@@ -1,9 +1,9 @@
 # Upstream
 
 - Package: `@xrn1997/dsh-session-delete`
-- Pinned version: `0.22.0`
+- Pinned version: `0.23.0`
 - Upstream source: https://github.com/xrn1997/dsh-session-delete
-- Baseline tag: `upstream/0.22.0`
+- Baseline tag: `upstream/0.23.0`
 - Pristine tarball: `xrn1997-dsh-session-delete-0.22.0.tgz`
 - npm shasum: `2d3bd45a8a9df5c595e61887983131e2b9c26119`
 - npm integrity:

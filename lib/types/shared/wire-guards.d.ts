@@ -4,18 +4,14 @@
  */
 import type { ApplyAction } from './routes.js';
 import type { ApplyOutcome, WriteProgressWire } from './wire-envelope.js';
-import type { ArchiveDetailWire, ArchiveListWire, AttachmentCleanupWire, AttachmentOrphanReportWire, FilterPreviewWire, OrphanReportWire, ProjectionCacheCleanupWire, ProjectionCacheOrphanReportWire, PurgeStatsWire, ReleasePreviewWire, SearchPageWire, SearchPreviewWire, TrashDetailWire, TrashRowWire, CapabilitiesWire, ProjectionWarmWire, RowTitlesWire } from './wire-rows.js';
+import type { ArchiveDetailWire, ArchiveListWire, AttachmentCleanupWire, AttachmentOrphanReportWire, FilterPreviewWire, OrphanReportWire, ProjectionCacheCleanupWire, ProjectionCacheOrphanReportWire, PurgeStatsWire, PurgeSelectionWire, ReleasePreviewWire, SearchPageWire, SearchPreviewWire, TrashDetailWire, TrashRowWire, CapabilitiesWire, ProjectionWarmWire, RowTitlesWire } from './wire-rows.js';
 export type WireValueGuard<T> = (value: unknown) => value is T;
 declare function isStringValue(value: unknown): value is string;
-declare function isSearchPageValue(value: unknown): value is SearchPageWire;
-declare function isSearchPreviewValue(value: unknown): value is SearchPreviewWire;
 declare function isFilterPreviewValue(value: unknown): value is FilterPreviewWire;
 /** 附件清理读数（`AttachmentCleanupWire`）：字段清单住 `ATTACHMENT_CLEANUP_SCHEMA`。 */
 declare function isAttachmentCleanupValue(value: unknown): value is AttachmentCleanupWire;
 /** 永久删除 / 清空的聚合回执（`PurgeStatsWire`）：字段清单住 `PURGE_STATS_SCHEMA`。 */
 declare function isPurgeStatsValue(value: unknown): value is PurgeStatsWire;
-declare function isOrphanReportValue(value: unknown): value is OrphanReportWire;
-declare function isAttachmentOrphanReportValue(value: unknown): value is AttachmentOrphanReportWire;
 /** 构造面的按动作收窄（`ApplyOutcome` 的辅助判别）：`Extract` 那格是条件类型，泛型装配的字面量
  *  TS 证不过它——收窄统一走这一枚谓词（装配即验），装配处不留窄化断言。信封判形复用
  *  `isApplyOutcomeValue`，形状不在这里抄第二份。 */
@@ -32,7 +28,7 @@ export declare function isColdRow(row: {
 }): boolean;
 /** `/row-titles` 回包判形：`available:false` 不带行集；就绪态只要那两格（label 可选）。 */
 export declare function isRowTitlesValue(value: unknown): value is RowTitlesWire;
-/** `/capabilities` 回包判形：只认 `warm` 布尔。 */
+/** `/capabilities` 回包判形：`warm` 必填布尔，`purgeSelection` 可选布尔（旧服务端缺席）。 */
 export declare function isCapabilitiesValue(value: unknown): value is CapabilitiesWire;
 /** `/projection-warm` 回包判形：两个计数都是安全非负整数；游标可缺席；缺席面必带在册原因、不许带计数。 */
 export declare function isProjectionWarmValue(value: unknown): value is ProjectionWarmWire;
@@ -44,19 +40,20 @@ export declare const WIRE_VALUE_GUARDS: {
     detail: (value: unknown) => value is TrashDetailWire;
     apply: (value: unknown) => value is ApplyOutcome[];
     releasePreview: (value: unknown) => value is ReleasePreviewWire;
+    purgeSelection: (value: unknown) => value is PurgeSelectionWire;
     empty: typeof isPurgeStatsValue;
-    orphans: typeof isOrphanReportValue;
-    attachmentOrphans: typeof isAttachmentOrphanReportValue;
+    orphans: (value: unknown) => value is OrphanReportWire;
+    attachmentOrphans: (value: unknown) => value is AttachmentOrphanReportWire;
     attachmentClean: typeof isAttachmentCleanupValue;
     projectionOrphans: (value: unknown) => value is ProjectionCacheOrphanReportWire;
     projectionClean: (value: unknown) => value is ProjectionCacheCleanupWire;
     archiveList: (value: unknown) => value is ArchiveListWire;
     archiveDetail: (value: unknown) => value is ArchiveDetailWire;
     progress: typeof isWriteProgressWire;
-    search: typeof isSearchPageValue;
-    archiveSearch: typeof isSearchPageValue;
-    searchPreview: typeof isSearchPreviewValue;
-    archiveSearchPreview: typeof isSearchPreviewValue;
+    search: (value: unknown) => value is SearchPageWire;
+    archiveSearch: (value: unknown) => value is SearchPageWire;
+    searchPreview: (value: unknown) => value is SearchPreviewWire;
+    archiveSearchPreview: (value: unknown) => value is SearchPreviewWire;
     filterPreview: typeof isFilterPreviewValue;
     rowTitles: typeof isRowTitlesValue;
     projectionWarm: typeof isProjectionWarmValue;

@@ -1,4 +1,5 @@
 import type { DeleteDeps } from '../deps.js';
+import { type PurgeSelections } from './purge-selections.js';
 import { type BinaryResponse, type JsonBody, type RouteContext, type RouteSpec, type SliceDeps } from './route-table.js';
 /** 适配器归一后的一次请求：`rest` 是插件前缀之后的段名（如 `/list`）。 */
 export interface ApiInput extends Pick<RouteContext, 'prepareApply'> {
@@ -24,5 +25,11 @@ export declare function resolveRoute(method: string, rest: string): RouteSpec;
 export declare function slicesOf(full: DeleteDeps): SliceDeps;
 /** 分发函数：查段 → 方法闸 → 读面 → 处理。 */
 export type Dispatch = (input: ApiInput) => Promise<ApiResult>;
+export type AgentDispatcher = Dispatch & {
+    readonly issueSelection: PurgeSelections['issue'];
+    readonly watchEntries: PurgeSelections['watch'];
+};
 /** 路由执行器：查段 → 方法闸 → 读面 → 处理；返回归一结果。组合根只建一次。 */
-export declare function createDispatcher(deps: DeleteDeps): Dispatch;
+export declare function createDispatcher(deps: DeleteDeps, options?: {
+    readonly purgeSelectionAvailable?: () => boolean;
+}): AgentDispatcher;

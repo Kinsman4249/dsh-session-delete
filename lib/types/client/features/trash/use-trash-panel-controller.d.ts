@@ -11,11 +11,9 @@ export type PendingAction = {
     kind: 'all';
     ids: readonly string[];
 } | {
-    kind: 'entries';
+    kind: 'entries' | 'restore';
     ids: readonly string[];
-} | {
-    kind: 'restore';
-    ids: readonly string[];
+    selectionCode?: string | undefined;
 };
 /**
  * 控制器要的面：`query` 取清单、`reload`、清空与附件读数上屏；`ordered` 是屏幕上的顺序。

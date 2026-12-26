@@ -13,7 +13,7 @@ export interface AgentHandleStore {
     dispose(sessionId: string): Promise<void>;
 }
 /**
- * 在 `ctx.agents` 上包一层 `resume` / `create`，把返回的 agent handle 的 dispose 按会话 id 记下。
+ * 包装 `ctx.agents` 上可用的创建与恢复入口，把返回的 agent handle 的 dispose 按会话 id 记下。
  * - 原型方法感知：仅当服务自有 descriptor 存在时才按 descriptor 恢复，原型链方法直接 `Reflect.deleteProperty`。
  * - 多实例引用计数：热重载 / 双次安装共用句柄表与 `CAPTURED_AGENT_OWNERS`，仅最后一位卸载者才摘表并拆 wrapper。
  * - 句柄自清理：包装 `handle.dispose` 使宿主自身清理同步从表中摘除（避免双调 / 泄漏），并用 `FinalizationRegistry`

@@ -2,6 +2,7 @@ import { type TrashEntry } from '../trash/entry.js';
 import type { DeleteSessionDeps } from '../../deps.js';
 import type { SubagentMember } from '../../adapters/ports/host-port.js';
 import type { ManifestBatch } from '../trash/manifest.js';
+import type { FilterMoveChecks } from './delete-groups.js';
 export interface DeleteResult {
     readonly entry: TrashEntry;
     /** 这一次真的搬进回收站的成员（父 + 盘上存在的孩子）；批量层用它建同批已带走集。 */
@@ -14,7 +15,11 @@ export type CommitRollback = (restored: string[]) => Promise<never>;
 export interface DeleteSessionPrefetch {
     readonly kids?: readonly SubagentMember[];
     readonly projectDir?: string;
+    /** 已核对过组根目录：为 true 时即使 `projectDir` 缺席也不再回查宿主（缺失根不得重新查成存在）。 */
+    readonly projectDirVerified?: boolean;
     readonly title?: string;
+    /** 本批已核对的成员标题表（覆盖根与子会话），存在对应键时跳过重复 `titleOf`。 */
+    readonly titles?: ReadonlyMap<string, string>;
     /** 批内共享的回收站根建目录闸：第一次真建、之后空转；失败不缓存（下一条会再试）。 */
     readonly ensureTrashRoot?: () => Promise<void>;
     /** 批内共享的清册缓冲（ADR-0087）：批量搬移把每条一次原子写收成一段一次写；单条调用传缺席。 */
@@ -22,7 +27,7 @@ export interface DeleteSessionPrefetch {
     /** 清册写入失败可能晚于整组搬完，批尾再按原组撤销。 */
     readonly onCommitFailure?: (rollback: CommitRollback) => void;
     /** 仅维护筛选带着确认范围。 */
-    readonly confirm?: (id: string, inWorkspace?: boolean) => void;
+    readonly confirm?: FilterMoveChecks;
     /** 批内只摘活体，批尾按实际归位和离场的成员分别通告。 */
     readonly deferred?: {
         gone: Set<string>;
@@ -30,7 +35,7 @@ export interface DeleteSessionPrefetch {
     };
 }
 /**
- * **移入回收站**（线上动作名仍是 `delete`），**按组走**：用户点掉一条父会话时宿主把 `origin:"subagent"` 的孩子整排藏了 ⇒ 那些目录既看不见也继续占字节，
+ * **移入回收站**（线上动作名仍是 `delete`），**按组走**：用户点掉一条父会话时宿主把 `origin:"subagent"` / `"side"` 的孩子藏了 ⇒ 那些目录既看不见也继续占字节，
  * 所以父在盘上的孩子一起搬进来，各自一行，清册用 `parentEntryId` 记归属。
  *
  * 三段，顺序承重（成员循环与整组回滚住 `verbs/move-group.ts`）：

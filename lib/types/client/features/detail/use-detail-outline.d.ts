@@ -10,9 +10,9 @@ import type { DetailState } from './use-detail-reader.js';
 import { type OutlineHandle } from './use-question-outline.js';
 /** 目录要的三格：`SessionDetailWire` 与它的两档投影都够（两半的详情线上都带这三样）。 */
 export interface OutlineDetailLike {
-    readonly prompts?: readonly TrashDetailPromptWire[];
-    readonly blocks?: readonly TrashDetailBlockWire[];
-    readonly olderCursor?: number | null;
+    readonly prompts?: readonly TrashDetailPromptWire[] | undefined;
+    readonly blocks?: readonly TrashDetailBlockWire[] | undefined;
+    readonly olderCursor?: number | null | undefined;
 }
 export interface DetailOutlineInput<S, D extends OutlineDetailLike> {
     /** 这一档的详情读路状态（回收站档与归档档各一台实例）。 */

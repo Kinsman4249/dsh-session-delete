@@ -10,8 +10,8 @@
 import { type FailureText } from '../../shared/failure-text.js';
 import type { RemoteFailure } from '../../shared/wire.js';
 import { type Translate } from './copy.js';
-/** 激活时调用一次：此后所有失败文案按这个 `t` 出话。 */
-export declare function installFailureTranslator(t: Translate): void;
+/** 激活时调用一次：此后所有失败文案按这个 `t` 出话。交回清理函数，卸载时只还原自己装的那一任。 */
+export declare function installFailureTranslator(t: Translate): () => void;
 /**
  * 一条失败的**上屏原文**：带 `details.text` 就按码出话，否则回退协议原文（老服务端 / 未知码 / 脏值）。
  * 回退是设计内的：老一代收不到码，宁可显示原文，也不能显示键名或空句。

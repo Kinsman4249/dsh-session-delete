@@ -6,4 +6,8 @@
  * 它住在 `domain/` 是因为**调用方横跨各层**（逐行读数、`/list` 的盘上测量、批执行、归档检索），
  * 寄居在任何一个上层 module 里都会让别的层为一次调度 import 那个 module 的整张面。
  */
-export declare function mapLimit<T, R>(items: readonly T[], limit: number, fn: (item: T, index: number) => Promise<R>): Promise<R[]>;
+export interface MapLimitOptions {
+    /** 取消信号：置位后不再起新活，首个被截停的位置以 `signal.reason`（缺省 AbortError）抛出。 */
+    readonly signal?: AbortSignal;
+}
+export declare function mapLimit<T, R>(items: readonly T[], limit: number, fn: (item: T, index: number) => Promise<R>, options?: MapLimitOptions): Promise<R[]>;

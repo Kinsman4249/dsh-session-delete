@@ -12,7 +12,7 @@ import { type SessionDeleteRemote } from '../../api/remote.js';
  * 一组会话的子会话计数（`/apply` 的 `action:'count'`，纯读、不进串行链）。
  * **一条读不到就整份返回 null**：界面上的合计缺一条就是假数（不许拿 0 冒充没有）。
  */
-export declare function fetchCounts(deps: Pick<SessionDeleteRemote, 'applyOutcomes'>, ids: readonly string[]): Promise<Map<string, number> | null>;
+export declare function fetchCounts(deps: Pick<SessionDeleteRemote, 'applyOutcomes'>, ids: readonly string[], signal?: AbortSignal): Promise<Map<string, number> | null>;
 export interface BatchPickCheckboxProps {
     sessionId: string;
     /** 槽位只投 `sessionId`；标题由宿主侧的 root hook 读出来再传进来（见 `index.tsx` 的 `PickLeadingRow`）。 */

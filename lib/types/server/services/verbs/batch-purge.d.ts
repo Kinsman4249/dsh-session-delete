@@ -26,10 +26,3 @@ export declare function applyOrphanClean(deps: RemovalDeps, ids: readonly string
  *  按 `bareSessionId` 对同批异形同根（`abc` 与 `session-abc`）做输入序预裁决：首个进波次 1 有界并发（组判据是
  *  计划会碰的目录与归档解锁会话），同根后来者挂第二波（载体成功回幂等 `{0,0}`，载体失败则重新计划补跑）。 */
 export declare function runOrphanBatch(deps: RemovalDeps, groups: readonly OrphanGroup[], wanted: readonly string[]): Promise<StatsOutcome[]>;
-/**
- * `POST /apply` 的落点：进度记录的 begin/finish 包在**最外层**——一趟写一个 running 记录，成败都收尾
- * （失败面另有信封，进度不是第二本账）。`count` 是纯读、不出进度，直通不 begin；其余五个写动作
- * `total` = 去重后的请求 ids 数（各写动词也按去重后的名单执行，重复 id 不会让 k/N 追不上总数），条目级 tick
- * 归各自的 per-id 收口（delete / restore / purge / orphan-clean 走波次驱动的收口槽，unarchive 走
- * {@link forEachId}——每完成一条、含失败条 `advance()` 一次）。
- */

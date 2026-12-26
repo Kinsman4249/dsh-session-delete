@@ -9,5 +9,8 @@ import { type ImageRemovalPlan } from './attachment-removal.js';
  */
 export declare function scanOrphanImageAttachments(deps: AttachmentReadDeps): Promise<ImageRemovalPlan>;
 /** 清理时重新扫描全部对象（ADR-0021）。预览会截断，且预览后可能新增引用。扫描跳过时零删并返回原因。
- *  线上读数就 `AttachmentCleanupWire` 那三格（外加可选 `skipped`）：执行回执的 `failedIds` 是批尾的内部读数，不过线。 */
+ *  线上读数就 `AttachmentCleanupWire` 那三格（外加可选 `skipped`）：执行回执的 `failedIds` 是批尾的内部读数，不过线。
+ *  fail-closed 口径不变（删前必做一次全量引用扫描）；把原「计划扫描 + 复核扫描」两趟全盘引用扫描合成一趟：
+ *  先探测全部对象（含 stat，失败记在对象上），再把唯一一趟引用扫描当删除前最后一次准入——扫完到删除之间不再有 I/O 等待。
+ *  被引用对象的 stat 失败不影响清理（它不在候选里）；未引用候选的 stat 失败仍整趟跳过。 */
 export declare function cleanOrphanImageAttachments(deps: AttachmentRemovalDeps): Promise<AttachmentCleanupWire>;

@@ -38,6 +38,8 @@ export declare function reloadSucceeded(rows: readonly TrashEntryLike[]): void;
 export declare function noteSelection(entryId: string | null): void;
 export declare function writeTrashDetail(entryId: string, detail: TrashDetailLike): void;
 export declare function rowGone(entryId: string): void;
-export declare function writeSucceeded(entryIds: readonly string[]): void;
+export declare function writeSucceeded(entryIds: readonly string[], scene?: {
+    readonly snapshot: TrashSnapshotScene;
+}): void;
 export declare function reloadFailed(): void;
 export declare function emptiedTrash(): void;

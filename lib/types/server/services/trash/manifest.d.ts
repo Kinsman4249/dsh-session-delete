@@ -1,17 +1,4 @@
-/**
- * 回收站清单的 **raw 索引端口**：只给 `src/server/services/trash/ledger.ts` 与对账实现；动词与路由只认 ledger，不认 storage domain 的形状（本文件同时拥有宿主 storage domain 的绑定 `createHostStorageManifest`）
- *  （`list()` 不保证与 `session-trash/` 目录一致；对账在 ledger 的 `list()`）。
- *
- * **介质按「批」分记录（ADR-0087）**：单条搬移还是一条记录（键=条目 id，形状与旧装机一致，迁移零动作）；
- * 批量搬移把整段缓冲写成**一条 chunk 记录**（键 `chunk-*`，值 `{ entries }`）。这样：
- * - 批量 N 条只有一次原子写（宿主 per-record 介质的一次调用一次 fsync 不再乘 N）；
- * - 单条增删只动自己那一条小记录，不必重写整份清单；
- * - 从一条 chunk 里摘一行只重写那一条 chunk（几百条 · 几十 KB），不是 O(全部条目)。
- *
- * 旧装机的 per-record 行本来就是「一条记录一条行」，读时按同一套形状折进来，**没有迁移步骤**、没有一次性重写。
- */
-import type { Context } from '@deepseek-ai/cordis';
-import { type TrashEntry } from './entry.js';
+import type { TrashEntry } from './entry.js';
 /** chunk 记录的键前缀：宿主的 per-record 键必须过 `[a-zA-Z0-9_-]+`，所以不用冒号分隔。 */
 export declare const MANIFEST_CHUNK_KEY_PREFIX = "chunk-";
 /** 批内缓冲的落盘水位：攒到这么多条就写一条 chunk 记录。
@@ -31,7 +18,7 @@ export declare function isManifestChunk(value: ManifestRecord): value is Manifes
 /** 一条记录是不是单条行：以 `ManifestRecord` 为输入，判别只服务「单条记录」这一支。 */
 export declare function isTrashEntryRecord(value: ManifestRecord): value is TrashEntry;
 /** 宿主 storage domain 的最小面。这是**接缝**，不是对宿主 API 的断言：探针只枚举到 `ctx.storageDomain` 有 `open` / `get` / `domains` / `reserved`
- *  等成员，**没有**枚举 `open()` 返回的 domain 句柄面 ⇒ 真实绑定由 同文件的 `createHostStorageManifest` 写一层薄适配。
+ *  等成员，**没有**枚举 `open()` 返回的 domain 句柄面 ⇒ 真实绑定由 `host-manifest.ts` 的 `createHostStorageManifest` 写一层薄适配。
  *
  *  读写都带键：chunk 与单条行靠键归属；`deleteMany` 是宿主的单写槽批量删（一次 fsync）。 */
 export interface StorageDomainLike {
@@ -49,8 +36,11 @@ export interface StorageDomainLike {
 export interface ManifestBatch {
     /** 到水位才写。失败时逐行通知原搬移组；没有接收者时仍向 flush 调用方抛出。 */
     add(entry: TrashEntry, onFailure?: (error: unknown) => void): Promise<void>;
-    /** 记一条要摘掉的行；到水位时**等这一次原子写**落定后返回。id 不在域里是 no-op（与 `remove` 幂等同义）。 */
+    /** 记一条要摘掉的行；到水位时**等这一次原子写**落定后返回。id 不在域里是 no-op（与 `remove` 幂等同义）。
+     *  水位落盘失败：其他已缓冲的摘除放回缓冲待重试，本条按未摘除抛出（恢复回滚不会留下误摘队列）。 */
     remove(id: string): Promise<void>;
+    /** 撤销一条**尚未落盘**的批内摘除（恢复回滚用）：还在缓冲里 ⇒ 取消并回 `true`；已落盘或本无待删 ⇒ `false`。 */
+    cancelRemove(id: string): boolean;
     /** 回滚撤销：目录已回去时连同落盘行摘掉；仍在回收站时只撤销缓冲，避免批尾覆盖单条补记。 */
     discard(id: string, mode?: 'pending-only'): Promise<void>;
     /** 把剩下的缓冲全部落盘（批尾与失败路都调一次；空缓冲是 no-op）。 */
@@ -76,10 +66,3 @@ export declare function createManifestBatch(port: Pick<ManifestPort, 'addMany' |
  * 管不了「读到的记录 + 这次要写的记录」之间的交错；并发批先读后写时必须串起来。
  */
 export declare function createStorageManifest(domain: StorageDomainLike): ManifestPort;
-/**
- * 清单的真实绑定：官方 storage domain → `ManifestPort`。域**懒开**且成功句柄只开一次（`apply` 是同步的，而 `open()` 是异步的），
- * 并挂一条 `ctx.effect` 清理：卸载时关掉句柄（句柄归调用方所有；不能 `void` 走掉——没关严会让下一份同名域撞 `already-open`）。
- * **失败不缓存**：`open()` 被拒是瞬态（域被别的持有者占着、装载竞态），缓存 rejected promise 等于"这个会话永远删不掉"——
- * 下一次读重新走 `open()`，成功才落下活句柄。
- */
-export declare function createHostStorageManifest(ctx: Context): ManifestPort;

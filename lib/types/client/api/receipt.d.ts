@@ -3,7 +3,7 @@ import { type ApplyOutcome, type ApplyValueByAction, type AttachmentCleanupWire,
 import type { ApplyAction } from '../../shared/routes.js';
 /**
  * 一条 `/apply` 结果对一个请求 id 的含义（各写入面不许再各自推导）：缺 id 是通道错误，`null` 是幂等成功，
- * orphan-clean 的 `not-found` 是中性提示，**N=1 的 `null` 是协议错**；`applyOne` 与 `runWrite` 只消费同一份 verdict。
+ * orphan-clean 的 `not-found` 是中性提示，**N=1 的 `null` 是协议错**；`runWrite` 只消费同一份 verdict。
  */
 export type ReceiptVerdict<A extends ApplyAction> = {
     readonly kind: 'ok';
@@ -35,21 +35,12 @@ export declare const CLIENT_UNKNOWN_CODE = "client/unknown";
 export interface ReceiptOptions {
     readonly single?: boolean;
 }
-export type SingleReceiptVerdict<A extends ApplyAction> = Exclude<ReceiptVerdict<A>, {
-    kind: 'already-gone';
-}>;
-export interface SingleReceipt<A extends ApplyAction> {
-    readonly verdicts: readonly SingleReceiptVerdict<A>[];
-    readonly byId: ReadonlyMap<string, SingleReceiptVerdict<A>>;
-}
 export declare function missingOutcomeMessage(action: ApplyAction, id: string): string;
 export type FailureVerdict<A extends ApplyAction> = Extract<ReceiptVerdict<A>, {
     kind: 'failed' | 'neutral' | 'missing';
 }>;
 export declare function failureMessage<A extends ApplyAction>(verdict: FailureVerdict<A>): string;
 export declare function readReceipt<A extends ApplyAction>(action: A, requestedIds: readonly string[], outcomes: readonly ApplyOutcome[], options?: ReceiptOptions): Receipt<A>;
-/** N=1 读法：`null` 折成协议错，类型面因此不含 `already-gone`（运行期不会产出，过滤只服务类型收窄）。 */
-export declare function readSingleReceipt<A extends ApplyAction>(action: A, id: string, outcomes: readonly ApplyOutcome[]): SingleReceipt<A>;
 /** 一次写入回执的唯一读法：成功 / 失败 / 中性 / 部分计数 / 落地 id 都从这里出，座位与收尾不再各自 walk `verdicts`。 */
 export interface ReceiptSummary {
     /** 移入动作的实际成员数。随组已带走的 null 回执不重复计入。 */

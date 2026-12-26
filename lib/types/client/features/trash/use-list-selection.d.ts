@@ -14,6 +14,8 @@ export interface ListSelection<R> {
     /** 键盘 ↑↓ 与下钻走这个顺序：**只含展开的组内当前已展开渲染窗口**（没挂进 DOM 的行，方向键与范围勾选别跨过去）。 */
     readonly ordered: readonly R[];
     readonly allCollapsed: boolean;
+    /** 仅看已选：清单列只显示已勾选的行，导入清单后自动进入；批量动作仍按完整勾选集合执行。 */
+    readonly selectedOnly: boolean;
     /** 方法一律写成**属性声明**：面板会把它们摘下来传给导航/行组件，实现体也都不读 `this`——方法简写会被
      *  `unbound-method` 误报。 */
     /** 这个组折没折（平铺组恒 false：折叠集里就算混进平铺键也不作数）。 */
@@ -24,6 +26,11 @@ export interface ListSelection<R> {
     /** 若目标行落在该组当前渲染窗口之后，把窗口扩到覆盖该行，供检索跳转或选中时自动显现。 */
     revealRow: (id: string) => void;
     enterSelect: (seedId?: string) => void;
+    /** 整批替换（包括隐藏勾选），不继承旧的范围锚点。 */
+    replaceChecked: (ids: readonly string[], code: string) => void;
+    /** 在“仅看已选”与完整清单之间切换；没有勾选时不允许进入。 */
+    toggleSelectedOnly: () => void;
+    readonly selectionCode: string | undefined;
     exitSelect: () => void;
     toggleGroup: (projectDir: string) => void;
     toggleAllGroups: () => void;

@@ -30,8 +30,8 @@ export interface PanelListReadSpec<R, M> {
         readonly rows: readonly R[];
         readonly meta: M;
     } | null;
-    /** 发一趟读并折成三支。`read` 经 `useLatest` 读取，逐渲染换新引用不会让回调换身份。 */
-    readonly read: () => Promise<PanelReadOutcome<R, M>>;
+    /** 发一趟读并折成三支。`read` 经 `useLatest` 读取，逐渲染换新引用不会让回调换身份；`signal` 在换读 / 卸挂时中止。 */
+    readonly read: (signal: AbortSignal) => Promise<PanelReadOutcome<R, M>>;
     /** 成功落点（回收站写回首帧快照；归档无）。 */
     readonly onSuccess?: (rows: readonly R[], meta: M) => void;
     /** 失败落点（回收站整份丢快照；归档无）。 */

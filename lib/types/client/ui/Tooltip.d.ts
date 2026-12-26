@@ -9,10 +9,9 @@
  * 时必须 portal，否则气泡被裁掉）。
  *
  * **砍掉的**：`shortcutKeys`（检索键帽由输入框显示）、`openOnClick`/`pinned` 与随之而来的
- * `useDismissOnOutsidePointer`、`aria-describedby` 关联（官方只在 pinned 时挂）、
- * `TooltipSuppression`（那是给 HoverCard 预览用的互相压制）、`delayMs`/`focusDelayMs`/`maxWidth`
+ * `useDismissOnOutsidePointer`、`TooltipSuppression`（那是给 HoverCard 预览用的互相压制）、`delayMs`/`focusDelayMs`/`maxWidth`
  * （本插件唯一一处用的是零延迟默认值）。**没有砍掉 `side`/`gap`**：定位数学是三行分支，
- * 留着才与官方同形。
+ * 留着才与官方同形。可见期间挂 `aria-describedby`、Escape 收起并跟随滚动重算位置。
  *
  * **与官方的一处差异**：官方把锚点自己的 `ref` 与它的 `ref` 合并后一起挂；这里 `cloneElement`
  * 会直接覆写 `children` 的 `ref`，因此要求锚点**不带自己的 ref**（现有调用点为 `<span>` 与 `<button>`，

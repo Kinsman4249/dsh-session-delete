@@ -32,7 +32,7 @@ _回收站面板包含回收站、归档和维护。_
 dsh plugin --profile <profile> add @xrn1997/dsh-session-delete
 ```
 
-装完先确认侧栏「回收站」入口是否出现；未启用 HMR 或入口没出现时重启宿主（Node 半代码改动仍要重启）。三种装法：
+装完查看侧栏「回收站」。入口未出现、未启用 HMR 或 Node 半有改动时重启宿主。
 
 - **npm**（推荐）：预构建产物，秒装。
 - **GitHub Release**：在 Release 页下载 `xrn1997-dsh-session-delete-<版本>.tgz`，再按「离线分发」安装。不要直接用 URL `add`——宿主交给 bundled pnpm 拉 tarball 会失败。
@@ -53,7 +53,7 @@ dsh plugin --profile <profile> add @xrn1997/dsh-session-delete
 ### 移入回收站与撤销
 
 - **立即移入**：使用行菜单或拖到侧栏「回收站」入口，不弹确认框。移入当前会话会关闭对话，撤销后重新打开。
-- **整组移入**：包括全部子代理后代，保留 fork 分支。运行中的会话菜单项置灰，拖放时抖动拒收。任一成员在运行，整组都留在原位。
+- **整组移入**：包括全部子会话，保留 fork 分支。运行中的会话菜单项置灰，拖放时抖动拒收。任一成员在运行，整组都留在原位。
 
 ### 批量与写入进度
 
@@ -93,18 +93,18 @@ _维护档包含批量操作、检查与清理、设置。_
 
 ![可调项](docs/screenshots/screenshot-05.png)
 
-_可调项：孤儿附件预览条数、附件单次响应上限与附件引用扫描的单 JSON 上限都可直接编辑并保存。_
+_可调项支持直接编辑并保存。_
 
 - **全手动**：进入「维护」不发请求。检查只读，无自动扫描或定时任务。进入设置子页时才订阅宿主配置。
 - **按条件移入回收站**：按 ID 前缀、标题或来源筛选，确认时计入子会话。若新增成员或工作区归属，系统会跳过该组，请重新预览。
 - **孤儿会话 / 孤儿附件 / 投影缓存**：分别按项目分组内联查看、缩略图廊内联查看后清理；投影缓存在有冷日志回写面的宿主上另有按游标补暖（`0.3.x` 没有这一面，入口不显示）。
-- **[可调项](#可调项)**：可直接编辑，也可写入 profile 的 `cordis.patch.yml` 的 `config`。
+- **[可调项](#可调项)** 支持界面或文件配置。
 
 ### Agent 权限
 
-「维护 → Agent 权限」默认关闭。按工具授权并保存，限当前 profile 和调用会话所在工作区。关闭总开关保留选择，「全部关闭」逐项禁止。宿主缺少工具服务时仅界面可用。
+「维护 → Agent 权限」默认关闭。关总开关保留选择，「全部关闭」逐项禁止。无工具服务时仅界面可用。
 
-`dsd` 是 `dsh-session-delete` 的首字母缩写。**从 0.21.0 升级**时保留插件权限，旧工具名不再注册。请将脚本、提示词和宿主权限规则中的工具名更新为下表全名。
+从 0.21.0 升级沿用授权，请复核范围并改用下表新名称。权限覆盖当前 profile 全部工作区及未归属会话，`dsd_list` 向模型返回项目目录标识和工作区 ID。
 
 | 完整工具名 | 用途 | 参数 |
 | --- | --- | --- |
@@ -112,15 +112,22 @@ _可调项：孤儿附件预览条数、附件单次响应上限与附件引用�
 | `dsd_preview` | 预览移入范围 | 会话 ID |
 | `dsd_move` | 移入回收站 | 会话 ID |
 | `dsd_restore` | 恢复 | 回收站条目 ID |
-| `dsd_purge` | 彻底删除 | 回收站条目 ID |
+| `dsd_purge` | 生成清单码、宿主审批或会话确认 | 回收站条目 ID |
 
-清单无参取首页，将 `nextCursor` 作为 `cursor` 续查，直到返回 `null`。其余工具传 `ids` 数组（1–100 个），逐项检查 `ok`。预览找不到会话时返回 `sessiondelete/not-found`。不能移入、恢复或彻底删除调用会话及其所在组。清空和维护清理须手动操作。
+`dsd_list` 无参取首页，用 `nextCursor` 作 `cursor` 续查至 `null`。其余传 `ids` 数组（1–100 个），逐项检查回执 `ok`。预览缺失返回 `sessiondelete/not-found`。写操作保护调用会话。清空与维护须手动执行。
 
-权限可选「禁止 / 每次询问 / 始终允许」，彻底删除仅限前两项。「每次询问」要求 DSH 会话审批策略为 `ask`。`never` 自动拒绝且不弹窗，可在界面手动处理。审批通道不可用、撤权或范围变化时均不执行。
+前四项有禁止、询问、允许；彻底删除有四档。
+
+- **禁止**（`deny`，默认）不注册工具。
+- **仅生成清单码**（`manual`）不审批、不删除；回退旧版前改为禁止。
+- **请求宿主审批**（`ask`）逐次批准后删除；`never` 时自动拒绝，只发码。
+- **在会话中确认**（`confirm`）用 DSH 问题卡确认后删除，不依赖 `never`；返回逐条回执，降级只发码，拒绝不发码。
+
+宿主提供工具服务且启用彻底删除时，收到 `manual-required` 可在「回收站 → 导入清单」输入 `selectionCode`，回车后仅看已选。点「显示全部」可增选，确认后才删除。码限 30 分钟、保留 20 份，换档或重启即失效。
 
 ### 彻底删除与多语言
 
-- **显式彻底删除**：单条与「清空回收站…」都带二次确认；单条报这一次释放多少，批量报条数，清空只报不可恢复；永不自动过期。
+- **彻底删除确认**会显示单条释放量、批量条数或清空警告。会话永不自动过期。
 - **多语言与容错**：界面与错误提示都跟随宿主语言（中文 / English / 日本語 / Español / Français / Deutsch / Português / Русский，与宿主内置的八种一致；其他语言回退英文），服务不可用时回退内置中文；通道探测不过时不注册任何入口。
 
 ## 兼容性
@@ -201,18 +208,3 @@ _可调项：孤儿附件预览条数、附件单次响应上限与附件引用�
 
 - 主体代码基于 [Apache-2.0](LICENSE) 协议开源。
 - 部分 UI 与 Markdown 渲染控件派生自 DeepSeek Harness（MIT 协议），内联第三方依赖许可声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-
-## Local pinned copy
-
-This repo is the Kinsman4249 pinned copy of npm package
-`@xrn1997/dsh-session-delete@0.22.0`. The pristine package commit is tagged
-`upstream/0.22.0`. The Linux web profile uses 0.22.0; macOS desktop docs use
-0.23.0, recorded in `UPSTREAM.md`.
-
-Install it as a local DSH bundle:
-
-```bash
-dsh plugin --profile <profile> add ~/github/dsh-session-delete
-```
-
-Refresh only when a DSH update causes an incompatibility; see `UPSTREAM.md`.

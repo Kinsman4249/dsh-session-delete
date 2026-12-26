@@ -36,7 +36,7 @@ export interface MeasuredMember {
 export declare function measureMembers(deps: CoreDeps, members: readonly {
     readonly sessionId: string;
     readonly projectDir: string;
-}[], race: DirRacePolicy): Promise<MeasuredMember[]>;
+}[], race: DirRacePolicy, signal?: AbortSignal): Promise<MeasuredMember[]>;
 /** 回收站里的一条要删的行：目录、在不在、实测字节（缺席 = 0）。purge 与释放量预览都由它量。 */
 export interface PlannedTrashRow {
     readonly entry: TrashEntry;
@@ -75,10 +75,10 @@ export interface VisibleTrashGroup extends TrashGroupView {
 }
 /**
  * `/release-preview` 按选中的组实测回收站目录与成员目录，和 purge 共用测量逻辑（ADR-0094）。
- * 盘上后代经 `selectStrandedMembers` 选出；目录不在的成员不进 `members`。成员只吃 `measureMembers`：**零账本读**。
- * 两级都有界（`VISIBLE_MEASURE_CONCURRENCY`）；输出按 `groups` 原序（`mapLimit` 按 index 落位），首个失败原样抛。
+ * 盘上后代经 `selectStrandedMembers` 选出；目录不在的成员不进 `members`。成员测量**零账本读**。
+ * 回收站行/组内孩子有界 8、成员候选拍平有界 16；输出按 `groups` 原序（`mapLimit` 按 index 落位），首个失败原样抛。
  */
-export declare function measureGroups(deps: CoreDeps, rows: readonly TrashEntry[], groups: readonly TrashGroupView[], ids?: readonly string[]): Promise<VisibleTrashGroup[]>;
+export declare function measureGroups(deps: CoreDeps, rows: readonly TrashEntry[], groups: readonly TrashGroupView[], ids?: readonly string[], signal?: AbortSignal): Promise<VisibleTrashGroup[]>;
 /** 保留全量实测入口供既有测例使用。`/list` 走 {@link planGroups}，预览按选中组调用 {@link measureGroups}。 */
 export declare function planVisibleTrash(deps: CoreDeps, rows: readonly TrashEntry[], groups: readonly TrashGroupView[]): Promise<VisibleTrashGroup[]>;
 /** 一次永久删除的只读计划：哪些目录要删、各自实测多少字节、哪些会话要先摘归档集。`kind` 同时决定执行器在**删目录阶段**

@@ -5,6 +5,7 @@
  * refresh 落在闸外时旧清单还在屏上，同一个动作能被再点一次；被挡回的那趟什么都不落地，交回 blocked。
  */
 import type { Translate } from '../../lib/copy.js';
+import type { ClientScene } from '../../scene.js';
 import type { BusyGate, GateRun } from './busy-gate.js';
 import type { OneShotDeps, TrashEntryLike } from '../../api/remote.js';
 import type { PickItem } from '../../state/batch-selection-store.js';
@@ -41,10 +42,10 @@ export interface FailureSink {
 export declare function deleteSessionFromMenu(deps: OneShotDeps, input: PickItem & {
     failureSink?: FailureSink;
     refresh?: () => void | Promise<void>;
-}, gate: Pick<BusyGate, 'around'>): Promise<GateRun<string | null>>;
+}, gate: Pick<BusyGate, 'around'>, scene?: ClientScene): Promise<GateRun<string | null>>;
 /** 批量移入座位（多选浮条与归档档页脚共用）：撤销名单只收 ok 支的条目 id；被挡回时调用方
  *  不许照着它收缩名单——那会吞掉在飞那一趟的结果。 */
-export declare function deleteSessionsFromBatch(deps: OneShotDeps, ids: readonly string[], gate: Pick<BusyGate, 'around'>, failureSink?: FailureSink, refresh?: () => void | Promise<void>): Promise<GateRun<ReadonlyMap<string, string>>>;
+export declare function deleteSessionsFromBatch(deps: OneShotDeps, ids: readonly string[], gate: Pick<BusyGate, 'around'>, failureSink?: FailureSink, refresh?: () => void | Promise<void>, scene?: ClientScene): Promise<GateRun<ReadonlyMap<string, string>>>;
 /** 维护卡「按条件移入回收站」的批量座位：与批量移入共用同一条写链与 settlement（`afterDelete` /
  *  清册失效 / 逐条失败表），但**不发布撤销横幅**——维护卡是跨块的收敛执行，结果由它自己的结果块收敛；
  *  也不接面板闸：维护卡用自己的在飞状态挡重入。分块调用可传 `deferInvalidate: true`，把
@@ -52,16 +53,20 @@ export declare function deleteSessionsFromBatch(deps: OneShotDeps, ids: readonly
 export declare function moveSessionsFromMaintenance(deps: OneShotDeps, ids: readonly string[], refresh?: (outcome: WriteOutcome<'delete'>) => void | Promise<void>, options?: {
     readonly deferInvalidate?: boolean;
     readonly filterGuard?: FilterMoveGuard;
-}): Promise<WriteOutcome<'delete'>>;
+}, scene?: ClientScene): Promise<WriteOutcome<'delete'>>;
 /** 外部恢复座位：闸在调用方，座位不传（双套会让外层 busy 提前落）；多条失败横幅要说清条数与去重
  *  原因（只显第一条会把其余折没）。座位**不传 `dismissUndo`**——部分失败的回滚会先熄灭横幅，随后
  *  `failNotice` 因 `ownsNotice` 落空而吞掉失败原文。 */
-export declare function restoreFromUndo(deps: OneShotDeps, notice: UndoNotice, t: Translate): Promise<void>;
+export declare function restoreFromUndo(deps: OneShotDeps, notice: UndoNotice, t: Translate, scene?: ClientScene): Promise<void>;
 /** 面板两个 `/apply` 座位共用的那一半：依赖、条目 id、闸、重读与账本失效。 */
 interface PanelWriteInput<A extends 'restore' | 'purge'> {
+    guard?: {
+        readonly selectionCode: string;
+    } | undefined;
     deps: OneShotDeps;
     ids: readonly string[];
     gate: BusyGate;
+    scene?: ClientScene | undefined;
     /** 属性声明：这两枚回调被摘下来交给 `runWrite`，实现不读 `this`。 */
     refreshAfterWrite: (outcome: WriteOutcome<A>) => Promise<void>;
     writeSucceeded: (ids: readonly string[]) => void;
@@ -84,6 +89,7 @@ export declare function unarchiveFromArchiveTab(input: {
     deps: OneShotDeps;
     ids: readonly string[];
     gate: BusyGate;
+    scene?: ClientScene | undefined;
     refresh: (outcome: WriteOutcome<'unarchive'>) => void | Promise<void>;
     /** 逐条失败的落点（归档档自己的行失败表）：清旧原文 / 铺这一趟的失败由座位执行。 */
     failureSink?: FailureSink;

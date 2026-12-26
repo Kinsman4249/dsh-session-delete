@@ -33,9 +33,11 @@ export interface ToolbarVisibility {
  */
 export declare function toolbarVisible({ hasRows, selectMode, searchQuery }: ToolbarVisibility): boolean;
 /** 总勾选框只算可见行。若有隐藏勾选，另列取消入口，合计与写入名单保持一致。 */
-export declare function SelectionFooterLead<R>({ selection, t }: {
+export declare function SelectionFooterLead<R>({ selection, t, reviewAction, }: {
     selection: ListSelection<R>;
     t: Translate;
+    /** 回收站档的“仅看已选”入口；归档档不传。 */
+    reviewAction?: ReactNode;
 }): ReactElement;
 interface PanelSelectionShortcutsInput<R> {
     readonly selection: ListSelection<R>;

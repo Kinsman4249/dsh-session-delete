@@ -22,6 +22,12 @@ export declare const ROUTES: {
         readonly method: "GET";
         readonly body: "none";
     };
+    /** 按码核对可勾选的回收站组，清单码不放进 URL。 */
+    readonly purgeSelection: {
+        readonly path: "/purge-selection";
+        readonly method: "POST";
+        readonly body: "purgeSelection";
+    };
     /** 通道的"在不在"专用：没有入参、没有副作用、没有磁盘读。 */
     readonly ping: {
         readonly path: "/ping";
@@ -101,7 +107,7 @@ export declare const ROUTES: {
         readonly body: "none";
     };
     /** 归档单条详情（POST 表达一个读，判据在 `src/server/routes/route-table.ts` 的 archiveDetail 行）：
-     *  目标自己仍在归档集，**或**目标是 `rootSessionId` 那条已归档会话的 subagent 闭包成员；
+     *  目标自己仍在归档集，**或**目标是 `rootSessionId` 那条已归档会话的依赖子会话（subagent / side）闭包成员；
      *  不是通用会话正文通道。 */
     readonly archiveDetail: {
         readonly path: "/archive-detail";
@@ -173,6 +179,7 @@ export declare const PARAMS: {
     readonly action: "action";
     readonly ids: "ids";
     readonly filterGuard: "filterGuard";
+    readonly selectionCode: "selectionCode";
     readonly attachmentId: "id";
     readonly attachmentKind: "kind";
     readonly attachmentName: "name";
@@ -205,9 +212,14 @@ export declare const FILTER_MOVE_GUARD: z.ZodObject<{
     ownedIds: z.ZodArray<z.ZodString>;
 }, z.core.$strip>;
 export type FilterMoveGuard = z.infer<typeof FILTER_MOVE_GUARD>;
+/** 清单码只定位一批条目，不是授权。输入允许省略中间的连字符。 */
+export declare const SELECTION_CODE: z.ZodPipe<z.ZodString, z.ZodTransform<string, string>>;
 export declare const BODY_SCHEMAS: {
     readonly none: null;
     readonly query: null;
+    readonly purgeSelection: z.ZodObject<{
+        selectionCode: z.ZodPipe<z.ZodString, z.ZodTransform<string, string>>;
+    }, z.core.$strip>;
     readonly entry: z.ZodObject<{
         entryId: z.ZodString;
         before: z.ZodOptional<z.ZodNumber>;
@@ -226,6 +238,7 @@ export declare const BODY_SCHEMAS: {
             extraIds: z.ZodArray<z.ZodString>;
             ownedIds: z.ZodArray<z.ZodString>;
         }, z.core.$strip>>;
+        selectionCode: z.ZodOptional<z.ZodPipe<z.ZodString, z.ZodTransform<string, string>>>;
     }, z.core.$strip>;
     /** 确认预览：组根 id 列表；去重、映射到可见组与测量住 `src/server/routes/read-models.ts`。 */
     readonly releasePreview: z.ZodObject<{

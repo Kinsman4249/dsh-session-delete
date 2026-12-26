@@ -69,6 +69,10 @@ export declare class WorkerTaskFailureError extends Error {
     readonly kind: 'timeout' | 'crash' | 'clone';
     constructor(kind: 'timeout' | 'crash' | 'clone', message: string, options?: ErrorOptions);
 }
+/** 池随插件卸载关闭时仍在跑的任务拒绝原因：不是基础设施故障，不许回落主线程同步重跑。 */
+export declare class WorkerPoolDisposedError extends Error {
+    constructor(options?: ErrorOptions);
+}
 export interface SearchScanPort {
     /** 扫一条会话。`signal` 中止时尽快停下并回 `cancelled`；实现负责复用线程，不重建池。 */
     scan(task: SearchScanTask, signal?: AbortSignal): Promise<SearchScanOutcome>;

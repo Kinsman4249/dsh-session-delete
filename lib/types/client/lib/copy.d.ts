@@ -67,6 +67,15 @@ declare const ZH: {
     "trash.select.purge": string;
     "trash.select.restore": string;
     "trash.select.row": string;
+    "selection.import": string;
+    "selection.code": string;
+    "selection.hint": string;
+    "selection.apply": string;
+    "selection.loading": string;
+    "selection.select": string;
+    "selection.replace": string;
+    "selection.skipped": string;
+    "selection.invalid": string;
     "trash.confirm.bulk": string;
     "trash.confirm.restore": string;
     "trash.confirm.restore.body": string;
@@ -127,6 +136,12 @@ declare const ZH: {
     "agent.title": string;
     "agent.nav": string;
     "agent.hint": string;
+    "agent.manual": string;
+    "agent.purge.ask": string;
+    "agent.purge.confirm": string;
+    "agent.purge.manualHint": string;
+    "agent.purge.askHint": string;
+    "agent.purge.confirmHint": string;
     "agent.enable": string;
     "agent.inherited": string;
     "agent.danger": string;
@@ -455,6 +470,7 @@ declare const ZH: {
     "failure.rollback-incomplete": string;
     "failure.workspace-changed": string;
     "failure.filter-changed": string;
+    "failure.selection-changed": string;
     "failure.orphan-scan-unavailable": string;
     "failure.projection-unavailable": string;
     "failure.preview-unavailable": string;
@@ -478,6 +494,8 @@ declare const ZH: {
     "batch.bar.selectAllVisible": string;
     "batch.bar.skippedLive": string;
     "list.select.countOf": string;
+    "list.select.onlySelected": string;
+    "list.select.showAll": string;
     "list.select.hiddenCount": string;
     "list.select.groupHint": string;
 };

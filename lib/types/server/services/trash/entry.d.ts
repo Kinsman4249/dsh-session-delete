@@ -56,6 +56,9 @@ export declare function sessionIdCandidatesOfTrashDirName(name: string): string[
 export declare function sessionDirSegmentOf(sessionId: string): string;
 /** `sessionDirName` 是**已编码目录段**（不是原始 session id）。允许空串：恢复的预检用它取**项目根**（`sessions/<projectDir>`），不是会话目录。 */
 export declare function sessionDirOf(projectDir: string, sessionDirName: string, home: string): string;
+/** 放回哪儿：用 entryId 里移入回收站时写下的**已编码目录段**原地回放，不从 sessionId 现编——宿主换编码算法也不影响旧条目回家
+ *  （编码唯一实现住 `src/shared/session-path.ts`；正常恢复与崩溃对账共用这一处）。 */
+export declare function restoreTargetDir(entry: Pick<TrashEntry, 'id' | 'projectDir'>, home: string): string;
 /** 原始 sessionId 的直接落点：先编成宿主目录段，再拼路径。需要同时拿路径与条目 id 的调用方先取段、再分别交给 `sessionDirOf` / `makeEntryId`。 */
 export declare function sessionDirForId(projectDir: string, sessionId: string, home: string): string;
 /** 回收站根（`$DSH_HOME/session-trash`）：**与 `sessions/` 同卷**是搬移靠 `rename` 的前提。
