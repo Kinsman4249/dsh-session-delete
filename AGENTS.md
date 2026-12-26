@@ -1,9 +1,9 @@
 # AGENTS.md
 
 dsh-session-delete is a pinned copy of npm package
-@xrn1997/dsh-session-delete@0.22.0.
+@xrn1997/dsh-session-delete@0.23.0 (macOS branch).
 Upstream source repo: https://github.com/xrn1997/dsh-session-delete.
-Baseline tag: upstream/0.22.0.
+Baseline tag: upstream/0.23.0.
 
 Commands:
   pnpm install

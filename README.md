@@ -208,3 +208,18 @@ _可调项支持直接编辑并保存。_
 
 - 主体代码基于 [Apache-2.0](LICENSE) 协议开源。
 - 部分 UI 与 Markdown 渲染控件派生自 DeepSeek Harness（MIT 协议），内联第三方依赖许可声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+## Local pinned copy
+
+This repo is the Kinsman4249 pinned copy of npm package
+`@xrn1997/dsh-session-delete`. `main` carries `0.22.0` for Linux `web` (tag
+`upstream/0.22.0`); `macos-desktop` carries `0.23.0` for macOS `desktop` (tag
+`upstream/0.23.0`).
+
+Install it as a local DSH bundle:
+
+```bash
+dsh plugin --profile <profile> add ~/github/dsh-session-delete
+```
+
+Refresh only when a DSH update causes an incompatibility; see `UPSTREAM.md`.
