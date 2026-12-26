@@ -28,7 +28,7 @@ cleanup() { rm -rf "$TMP" "$TMP/keep"; }
 trap cleanup EXIT
 mkdir -p "$TMP/keep"
 
-KEEP_PATHS=(AGENTS.md UPSTREAM.md CHANGELOG.md patches scripts .gitignore pnpm-workspace.yaml)
+KEEP_PATHS=(AGENTS.md UPSTREAM.md CHANGELOG.md patches scripts .gitignore pnpm-workspace.yaml pnpm-lock.yaml)
 
 npm pack "$PKG@$NEW_VERSION" --pack-destination "$TMP"
 TGZ="$(ls "$TMP"/*.tgz)"
