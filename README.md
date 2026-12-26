@@ -201,3 +201,18 @@ _可调项：孤儿附件预览条数、附件单次响应上限与附件引用�
 
 - 主体代码基于 [Apache-2.0](LICENSE) 协议开源。
 - 部分 UI 与 Markdown 渲染控件派生自 DeepSeek Harness（MIT 协议），内联第三方依赖许可声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+## Local pinned copy
+
+This repo is the Kinsman4249 pinned copy of npm package
+`@xrn1997/dsh-session-delete@0.22.0`. The pristine package commit is tagged
+`upstream/0.22.0`. The Linux web profile uses 0.22.0; macOS desktop docs use
+0.23.0, recorded in `UPSTREAM.md`.
+
+Install it as a local DSH bundle:
+
+```bash
+dsh plugin --profile <profile> add ~/github/dsh-session-delete
+```
+
+Refresh only when a DSH update causes an incompatibility; see `UPSTREAM.md`.

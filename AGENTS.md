@@ -1,0 +1,36 @@
+# AGENTS.md
+
+dsh-session-delete is a pinned copy of npm package
+@xrn1997/dsh-session-delete@0.22.0.
+Upstream source repo: https://github.com/xrn1997/dsh-session-delete.
+Baseline tag: upstream/0.22.0.
+
+Commands:
+  pnpm install
+  node --check lib/index.js
+  # Upstream build/test commands when source changes are made:
+  # pnpm build, pnpm test
+
+Install into DSH:
+  dsh plugin --profile <profile> add ~/github/dsh-session-delete
+  or plugin_manager install_bundle with the absolute repo path.
+
+Do not auto-update from npm. Refresh only when a DSH update causes an incompatibility:
+  scripts/refresh-npm.sh <new-version>
+  reapply patches/*.patch (none yet)
+  pnpm install
+  pnpm build / pnpm test when source changes
+  update compatibility fields
+  commit and tag the new baseline
+
+Supply chain:
+- Pin exact versions; keep pnpm-lock.yaml.
+- Review install/build scripts.
+- Never run an automatic latest update.
+
+Boundaries:
+- Keep AGENTS.md, UPSTREAM.md, patches/, scripts/ repo-owned.
+- Keep LICENSE and upstream attribution.
+- The npm tarball carries built `lib/`; upstream source/build configs are not
+  in the tarball. Fetch upstream when a source change needs a build.
+- Local changes: none yet.
