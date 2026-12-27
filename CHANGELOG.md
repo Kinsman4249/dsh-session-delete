@@ -4,6 +4,14 @@ All notable changes to this repository are documented in this file.
 
 ## [Unreleased]
 
+## [0.26.3] - 2026-12-27
+
+### Changed
+
+- Added a `## Pinning for cybersecurity` note to README.md explaining that upstream npm package @xrn1997/dsh-session-delete@0.24.3 is pinned for cybersecurity reasons, the automated tooling chain checks downloaded upstream code, and there are no local code changes.
+- Corrected the README.md Changes bullet to state there are no local code changes and upstream 0.24.3 includes the workspace-environment migration.
+- Genericized README install directions with direct GitHub and local-clone options using `<profile>` and `<path-to-repo>` placeholders.
+
 ## [0.26.2] - 2026-12-27
 
 ### Changed
