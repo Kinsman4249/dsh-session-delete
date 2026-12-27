@@ -17,6 +17,9 @@ All notable changes to this repository are documented in this file.
 - Upstream README records Web compatibility through 0.4.0-alpha.1, including
   workspace environment migration and project ordering.
 - No local patches to reapply.
+- Verified on DSH 0.4.0-rc.1: `lib/index.js`, `lib/client.js`, and
+  `lib/search-worker.js` syntax checks pass; the live `/list` route returns
+  HTTP 200 on a throwaway Host.
 
 ## [0.23.0] - 2026-12-25
 
