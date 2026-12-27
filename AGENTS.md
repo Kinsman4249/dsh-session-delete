@@ -1,9 +1,9 @@
 # AGENTS.md
 
 dsh-session-delete is a pinned copy of npm package
-@xrn1997/dsh-session-delete@0.23.0 (macOS branch).
+@xrn1997/dsh-session-delete@0.24.3 (macOS branch).
 Upstream source repo: https://github.com/xrn1997/dsh-session-delete.
-Baseline tag: upstream/0.23.0.
+Baseline tag: upstream/0.24.3.
 
 Commands:
   pnpm install
@@ -37,3 +37,7 @@ Boundaries:
 - The npm tarball carries built `lib/`; upstream source/build configs are not
   in the tarball. Fetch upstream when a source change needs a build.
 - Local changes: none yet.
+- Upstream 0.24.3 declares `engines.dsh` `>=0.2.2-rc.2 <0.5.0-0`, accepting
+  DSH 0.4.0-rc.1, and reads workspace directories through
+  `registry.environments.mainDirectory(defaultEnvironmentId)` with a legacy
+  `workspace.path` fallback.

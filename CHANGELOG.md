@@ -4,6 +4,20 @@ All notable changes to this repository are documented in this file.
 
 ## [Unreleased]
 
+## [0.24.3] - 2026-12-27
+
+### Changed
+
+- Refreshed the macOS `desktop` branch from npm package
+  `@xrn1997/dsh-session-delete@0.24.3`; baseline tag `upstream/0.24.3`.
+- Upstream declares `engines.dsh` `>=0.2.2-rc.2 <0.5.0-0`, accepting DSH
+  0.4.0-rc.1, and reads workspace directories through
+  `registry.environments.mainDirectory(defaultEnvironmentId)` with a legacy
+  `workspace.path` fallback.
+- Upstream README records Web compatibility through 0.4.0-alpha.1, including
+  workspace environment migration and project ordering.
+- No local patches to reapply.
+
 ## [0.23.0] - 2026-12-25
 
 ### Added
