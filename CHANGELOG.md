@@ -4,6 +4,15 @@ All notable changes to this repository are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Refreshed to upstream 0.24.3 and migrated workspace directory reads through
+  `registry.environments.mainDirectory(defaultEnvironmentId)` with a legacy
+  `workspace.path` fallback; syntax checks pass and live `/list` route returns
+  200 on DSH 0.4.0-rc.1.
+- Promoted the refreshed 0.24.3 history to default `main`; legacy branch
+  `linux-0.3` keeps 0.22.0 for Linux web on DSH 0.3.0-rc.4/rc.5.
+
 ## [0.24.3] - 2026-12-27
 
 ### Changed

@@ -1,7 +1,7 @@
 # Upstream
 
 - Package: `@xrn1997/dsh-session-delete`
-- Pinned version: `0.24.3` (macOS `desktop` branch `macos-desktop`)
+- Pinned version: `0.24.3` (current `main`/`macos-desktop`; legacy `linux-0.3` 0.22.0)
 - Upstream source: https://github.com/xrn1997/dsh-session-delete
 - Baseline tag: `upstream/0.24.3`
 - Pristine tarball: `xrn1997-dsh-session-delete-0.24.3.tgz`
@@ -10,11 +10,11 @@
   `sha512-yoV/OHmmpfIM4VeKSrp2HyV0h6baAEpElriBdf3mJQJyCA3QyxNZ7cBjHYcUJYpD1wY9lbGq5hJu8HGUUWybTg==`
 - Local changes: none yet.
 
-Profile divergence: the Linux `web` profile uses 0.22.0; the macOS `desktop`
-profile uses 0.24.3. The Linux baseline is `main` with tag
-`upstream/0.22.0`; the macOS baseline is `macos-desktop` with tag
-`upstream/0.24.3`. Refresh only when a DSH update causes an incompatibility.
-Branch `linux-0.3` mirrors the Linux `main` pin `0.22.0` for automation.
+Profile divergence: current `main` and `macos-desktop` carry 0.24.3 for DSH
+0.4.0-rc.1. Linux `web` on DSH 0.3.0-rc.4/rc.5 uses legacy branch
+`linux-0.3`, pinned 0.22.0 with baseline tag `upstream/0.22.0`; the
+`macos-desktop` baseline tag is `upstream/0.24.3`. Refresh only when a DSH
+update causes an incompatibility.
 
 Refresh procedure:
 
