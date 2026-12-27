@@ -9,6 +9,14 @@ Session Delete adds the missing delete action to DeepSeek Harness (DSH). Stock D
 
 Package name: `@Kinsman4249/dsh-session-delete` (upstream package `@xrn1997/dsh-session-delete`).
 
+## Changes in this fork
+
+- Package renamed to `@Kinsman4249/dsh-session-delete`; bundle row, client module id, plugin and host export names, type declarations, metadata, and install docs updated.
+- README rewritten English-only in direct practical voice.
+- Existing icon.svg wired through exports metadata; metadata URLs point to Kinsman4249.
+- Pinned copy of upstream 0.24.3; local changes stay the upstream workspace-environment migration.
+- Release history and tags are in [CHANGELOG.md](CHANGELOG.md); legacy `linux-0.3` keeps 0.22.0 for DSH 0.3.
+
 ![Trash panel](docs/screenshots/screenshot-01.png)
 
 _The Trash panel has Trash, Archive, and Maintenance tabs._
