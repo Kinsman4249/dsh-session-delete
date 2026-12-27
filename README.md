@@ -53,6 +53,20 @@ _The Trash panel has Trash, Archive, and Maintenance tabs._
 
 ## Install
 
+### Direct from GitHub (no clone needed)
+
+- DSH UI: Plugins -> Add plugin -> Git repository, paste `https://github.com/Kinsman4249/dsh-session-delete.git`.
+- CLI: `dsh plugin --profile <profile> add git+https://github.com/Kinsman4249/dsh-session-delete.git`.
+
+### From a local clone
+
+```bash
+git clone https://github.com/Kinsman4249/dsh-session-delete.git <path-to-repo>
+dsh plugin --profile <profile> add <path-to-repo>
+```
+
+### Published npm package
+
 ```bash
 dsh plugin --profile <profile> add @Kinsman4249/dsh-session-delete
 ```
