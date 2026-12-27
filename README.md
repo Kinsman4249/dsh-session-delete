@@ -7,7 +7,7 @@
 
 Session Delete adds the missing delete action to DeepSeek Harness (DSH). Stock DSH only archives sessions. This plugin moves them to a local trash where you can restore them any time. Permanent deletion is a separate, explicit action, and the trash never expires on its own.
 
-Package name: `@Kinsman4249/dsh-session-delete` (upstream package `@xrn1997/dsh-session-delete`).
+Package name: `@Kinsman4249/dsh-session-delete` (upstream package `@xrn1997/dsh-session-delete`). Upstream source: [xrn1997/dsh-session-delete](https://github.com/xrn1997/dsh-session-delete); this repo is a pinned copy of npm package `@xrn1997/dsh-session-delete@0.24.3`.
 
 ## Changes in this fork
 
