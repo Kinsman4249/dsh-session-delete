@@ -41,3 +41,6 @@ Boundaries:
   DSH 0.4.0-rc.1, and reads workspace directories through
   `registry.environments.mainDirectory(defaultEnvironmentId)` with a legacy
   `workspace.path` fallback.
+- Legacy branch `linux-0.3` mirrors the Linux `main` pin `0.22.0` for Linux web
+  on DSH 0.3.0-rc.4/rc.5; current `macos-desktop` targets 0.24.3 for DSH
+  0.4.0-rc.1.

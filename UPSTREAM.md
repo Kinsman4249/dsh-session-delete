@@ -14,6 +14,7 @@ Profile divergence: the Linux `web` profile uses 0.22.0; the macOS `desktop`
 profile uses 0.24.3. The Linux baseline is `main` with tag
 `upstream/0.22.0`; the macOS baseline is `macos-desktop` with tag
 `upstream/0.24.3`. Refresh only when a DSH update causes an incompatibility.
+Branch `linux-0.3` mirrors the Linux `main` pin `0.22.0` for automation.
 
 Refresh procedure:
 
