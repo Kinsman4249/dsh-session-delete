@@ -17,6 +17,10 @@ Package name: `@Kinsman4249/dsh-session-delete` (upstream package `@xrn1997/dsh-
 - Pinned copy of upstream 0.24.3; local changes stay the upstream workspace-environment migration.
 - Release history and tags are in [CHANGELOG.md](CHANGELOG.md); legacy `linux-0.3` keeps 0.22.0 for DSH 0.3.
 
+## Pinning for cybersecurity
+
+This repo pins upstream npm package `@xrn1997/dsh-session-delete@0.24.3` for cybersecurity reasons. The automated tooling chain checks downloaded upstream code to prevent upstream attacks, and the local repo keeps the reviewed version fixed. No local code changes.
+
 ## DSH compatibility
 
 Tested DeepSeek Harness versions and the release/branch to use for each:
