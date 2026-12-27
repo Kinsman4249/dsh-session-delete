@@ -10,6 +10,7 @@ import { type CapabilitiesScene } from './state/capabilities.js';
 import { type DeleteActionScene } from './state/delete-action.js';
 import { type HostRowsScene } from './state/host-rows.js';
 import { type MainViewScene } from './state/main-view.js';
+import { type PanelNavScene } from './state/panel-nav.js';
 import { type TrashRevisionScene } from './state/trash-store.js';
 import { type TrashSnapshotScene } from './state/trash-snapshot.js';
 import { type UndoNoticeScene } from './state/undo-notices.js';
@@ -50,12 +51,19 @@ interface SearchBinding {
     readonly keys: readonly string[];
     readonly aria: string | undefined;
 }
+/** 会话内 `dsd_purge` 工具回执要求回收站核对的清单码；`token` 递增让重复点旧回执也能触发一轮新导入。 */
+export interface PendingPurgeImport {
+    readonly token: number;
+    readonly code: string;
+}
 export interface ClientScene {
     readonly trashRevisions: TrashRevisionScene;
     readonly archiveRevisions: ArchiveRevisionScene;
     readonly snapshot: TrashSnapshotScene;
     readonly undo: UndoNoticeScene;
     readonly mainView: MainViewScene;
+    /** 宿主 `layout` 窄桥：工具回执的「在回收站核对」入口按就绪态显隐并切面板。 */
+    readonly panelNav: PanelNavScene;
     readonly hostRows: HostRowsScene;
     readonly batchSelection: BatchSelectionScene;
     readonly deleteAction: DeleteActionScene;
@@ -64,6 +72,8 @@ export interface ClientScene {
     readonly settings: ClientStore<ConfigForms | null>;
     readonly searchTarget: ClientStore<SearchTarget | null>;
     readonly searchBinding: ClientStore<SearchBinding | null>;
+    /** 从会话内工具回执投递到回收站面板的待导入码（`null` = 没有待处理）。 */
+    readonly pendingPurgeImport: ClientStore<PendingPurgeImport | null>;
     /** 场景收场：各份现场一起回初值（测试收场只调这一条）。 */
     reset(): void;
 }

@@ -1,7 +1,7 @@
 /**
  * 永久删除的**执行器**：按计划动盘、回执读数、批级附件尾。准入在执行首笔写前再查一次。
  */
-import { type AttachmentRemovalDeps, type BatchAttachmentPlan } from '../trash/attachments.js';
+import { type AttachmentRemovalDeps, type BatchAttachmentPlan, type RemovalSkipReason } from '../trash/attachments.js';
 import type { RemovalDeps } from '../../deps.js';
 import { type AttachmentCleanupWire } from '../../../shared/wire.js';
 import type { RemovalPlan } from './removal-plan.js';
@@ -55,12 +55,17 @@ export interface AttachmentTailResult {
     readonly run: AttachmentCleanupWire;
     readonly byGroupRun: ReadonlyMap<string, AttachmentGroupReading>;
     readonly recheckSkipped?: string;
+    /** 缓存整批只失效一次，残留提示归首个确实删掉图片的组。 */
+    readonly cacheSkip?: {
+        readonly groupId: string;
+        readonly reason: RemovalSkipReason;
+    };
 }
 /**
  * 批级附件尾：整批**一次**复核（ADR-0041）+ 删除，在**全部组执行完之后**跑。
- * **尾只带走真删掉的目录的独占副本**：引用扫描以盘上剩余引用源为判据 ⇒ 失败组没删掉的目录仍在扫描面里，
- * 它们的图片自动保留；已删掉的目录的独占图片随尾清掉——附件红线「附件只随永久删除清」在失败路径上不再漏成孤儿。
- * 复核与删除的顺序一格不换：先 `recheckImageRemovalExclusivity` 再 `executeImageAttachmentRemoval`；
+ * **尾只带走真删掉的目录的独占副本**：引用扫描以剩余引用源为判据 ⇒ 失败组没删掉的目录仍在扫描面里，
+ * 它们的附件自动保留；已删掉的目录的独占图片 / 普通文件随尾清掉——附件红线「附件只随永久删除清」在失败路径上不再漏成孤儿。
+ * 复核与删除的顺序一格不换：先 `recheckAttachmentRemovalExclusivity` 再 `executeAttachmentRemoval`；
  * 复核剔除的对象不进任何组读数（没删就没读数），删除失败的按组计入 `byGroupRun.failed`（只记失败对象）。
  * 对象单归属沿用计划期的 `byGroup`（先到先得）⇒ 批内各组读数相加 = `run` 的合计，不双计。
  * `run.skipped` 原样带回计划期与复核两段原因——skipped 原文是 fail-closed 的用户可见落点（ADR-0041），不许丢。

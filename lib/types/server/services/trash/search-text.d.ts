@@ -19,6 +19,14 @@ export interface SlicedText {
 }
 /** 归一查询串：`trim` 后小写。空串（含全空白）回 `undefined`——那不是一次检索。 */
 export declare function normalizeQuery(raw: string): string | undefined;
+/**
+ * 会话 id 的命中判定：返回要在 id 上高亮的针（不一定等于查询串），无命中回 `undefined`。
+ *
+ * 宿主会话 id 有两种写法（普通会话的 `session-<uuid>`、子代理的裸 `<uuid>`）：直接在整串上做子串匹配
+ * 会让 `session`、`s` 命中每一条会话，检索结果被 id 命中淹没。所以两边都按 `bareSessionId` 归一后再比，
+ * 并要求有效针不少于 {@link SESSION_ID_QUERY_MIN} 个字符；完整 id 相等（归一等后）不受下限约束。
+ */
+export declare function sessionIdNeedleOf(sessionId: string, query: string): string | undefined;
 /** 找第一处命中（O(1) 提前结束，不扫描全串）；无命中回 `undefined`。 */
 export declare function findFirstRange(text: string, query: string): SearchRange | undefined;
 /** 在 `text` 里找 `query` 的全部出现（大小写不敏感、字面、不重叠），按出现序。 */

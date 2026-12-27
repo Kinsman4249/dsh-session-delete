@@ -4,11 +4,13 @@
  */
 import { type HostCtxLike, type ProjectionRead, type SessionHeaderLike, type SessionQueryLike } from './host-mirror.js';
 import { type OwnershipNode } from '../../services/domain/closure.js';
-import { type SubagentMember } from './host-identity-port.js';
+import { type IndependentBranch, type SubagentMember } from './host-identity-port.js';
 import type { CachedSessionRow, CachedSessionRowsPolicy, CorpusEvent } from './host-corpus-port.js';
 /** {@link HostCorpusPort.subagentMembersOf} 的那一次 BFS：这里只负责问宿主，某个根的后代闭包由纯部件的 `closureOf` 在交回的索引上收
  *  （深度不设上限、防环、首见去重都在那一处）；空清单在调用宿主之前就返回。 */
 export declare function membersFor(sessionQuery: SessionQueryLike, parentIds: readonly string[]): Promise<Record<string, readonly SubagentMember[]>>;
+/** 沿 `parentSession` 查出非依赖分支（排除 `subagent` / `side`，防环去重）；只供预览辨识，不进入写路径闭包。 */
+export declare function independentBranchesFor(sessionQuery: SessionQueryLike, parentIds: readonly string[]): Promise<Record<string, readonly IndependentBranch[]>>;
 /**
  * 宿主投影的**统一读面**（ADR-0104）：0.3.0 起由 `sessionProjections.getProjectionsFromCache` 读持久记录、`getProjections` 读活体；
  * 0.2.x 由 `sessionProjectionCache.cachedSnapshot` / `cachedPredecessorTitle` 读缓存、`sessionProjections.snapshot` 读活体。

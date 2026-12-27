@@ -1,5 +1,5 @@
 import { agentScope } from '../services/verbs/agent-scope.js';
-import type { Caller, Execution } from './agent-contracts.js';
+import { type Caller, type Execution } from './agent-contracts.js';
 export interface ApprovalRequest extends Execution {
     readonly agent: Caller;
     readonly toolName: string;
@@ -61,7 +61,24 @@ export interface UserQuestionsService {
 }
 export declare function approvalPolicy(service: ApprovalService, agent: Caller): string | undefined;
 export declare function requireApproval(answer: unknown, policy: string | undefined): void;
+export type ConfirmFallbackReason = 'scope-too-large' | 'confirm-unavailable' | 'confirm-timeout' | 'confirm-dismissed';
+export type ConfirmPurgeOutcome = {
+    readonly status: 'approved';
+} | {
+    readonly status: 'manual-required';
+    readonly reason: ConfirmFallbackReason;
+};
 export declare function approvalLines(targets: Awaited<ReturnType<typeof agentScope>>['targets'], titles: boolean): string;
+export interface BranchApprovalItem {
+    readonly sessionId: string;
+    readonly title: string;
+}
+export declare function branchApprovalLines(branches: ReadonlyMap<string, {
+    readonly total: number;
+    readonly items: readonly BranchApprovalItem[];
+}>, titles: boolean): string;
 type PurgeTargets = Awaited<ReturnType<typeof agentScope>>['targets'];
-export declare function confirmPurge(service: UserQuestionsService | undefined, agent: unknown, targets: PurgeTargets, signal: AbortSignal): Promise<'approved' | 'manual-required'>;
+/** 固定格式的本地时间 + 明确 UTC 偏移：既避免 UTC 原始串产生时差误读，也不受系统 locale 差异影响。 */
+export declare function formatLocalTime(ms: number): string;
+export declare function confirmPurge(service: UserQuestionsService | undefined, agent: unknown, targets: PurgeTargets, signal: AbortSignal): Promise<ConfirmPurgeOutcome>;
 export {};

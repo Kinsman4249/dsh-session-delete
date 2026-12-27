@@ -4,7 +4,7 @@
  */
 import type { TrashEntry } from '../trash/entry.js';
 import { type GroupClaim, type IdGroupClaim } from '../trash/groups.js';
-import type { RemovalDeps } from '../../deps.js';
+import type { ScopedRemovalDeps } from '../../deps.js';
 import type { AttachmentCleanupWire } from '../../../shared/wire.js';
 import { type RemovalPlan } from './removal-plan.js';
 import { type RemovalExecutor, type RemovalStats } from './removal-execute.js';
@@ -43,4 +43,4 @@ export interface EmptyBatchResult {
     readonly freedBytes: number;
     readonly attachments: AttachmentCleanupWire;
 }
-export declare function runEmptyBatch(deps: RemovalDeps, rows: readonly TrashEntry[]): Promise<EmptyBatchResult>;
+export declare function runEmptyBatch(deps: ScopedRemovalDeps, rows: readonly TrashEntry[]): Promise<EmptyBatchResult>;

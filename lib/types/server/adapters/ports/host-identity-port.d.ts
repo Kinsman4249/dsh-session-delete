@@ -61,13 +61,25 @@ export interface SessionIdentity {
     readonly subagent: boolean;
     /** `origin === 'side'`：宿主侧栏隐藏、跟随源会话的 side conversation。组员与孤儿扫描与 `subagent` 同口径收。 */
     readonly side?: boolean;
+    /** 会话此刻在宿主内存里（`sessionQuery.listSessions()` 的 `live`）。只对「引用源」有意义：
+     *  活会话当前事件流可能还没落盘，附件独占判定必须能读到它。 */
+    readonly live?: boolean;
     /** `header.createdAt`（归档行「创建于」回退与排序的原料）；header 上真缺席或非正数 ⇒ **不落键**（不拿 0 冒充 1970）。 */
     readonly createdAt?: number;
+    /** `header.isSeeded`（是否含 fork 继承的事件前缀）；旧宿主没有这一格时**不落键**，不伪造 `false`。 */
+    readonly isSeeded?: boolean;
 }
 /** 闭包里的一条依赖子会话（`origin:'subagent'` 或 `'side'`）：`sessionId` 是宿主交回的原写法（身份只认它，归一比对交给闭包部件）。 */
 export interface SubagentMember {
     readonly sessionId: string;
     readonly projectDir: string;
+}
+/** 宿主通过 `parentSession` 记录的非依赖分支（如 `rewind` 或记录了 `parentSession` 的 fork）：仅用于预览展示关系，不跟随移入或删除。 */
+export interface IndependentBranch {
+    readonly sessionId: string;
+    readonly parentSessionId: string;
+    readonly projectDir: string;
+    readonly origin?: string;
 }
 /**
  * 语料读面的父 id 清单归一：**丢空 id、重复只算第一次、保序**，返回新数组（不改入参）。**为什么导出**：`subagentMembersOf` 的键集

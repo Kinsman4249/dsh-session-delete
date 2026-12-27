@@ -7,8 +7,9 @@ import { z } from 'zod';
 import type { ApplyAction } from './routes.js';
 import { APPLY_VALUE_SCHEMAS } from './apply-values.js';
 export declare const AGENT_ACCESS: readonly ["deny", "ask", "allow"];
-/** manual 只生成供用户勾选的清单码；ask 走宿主审批；confirm 在会话问题卡中确认。 */
-export declare const PURGE_ACCESS: readonly ["deny", "manual", "ask", "confirm"];
+/** 彻底删除只提供三档：禁止、会话问题卡确认（推荐）、仅在回收站核对。
+ *  0.23.0 保存过的旧值 `ask` 只作为输入别名，读回时归一为会话确认。 */
+export declare const PURGE_ACCESS: readonly ["deny", "confirm", "manual"];
 export declare const AGENT_PERMISSIONS: z.ZodObject<{
     enabled: z.ZodBoolean;
     list: z.ZodEnum<{
@@ -31,12 +32,12 @@ export declare const AGENT_PERMISSIONS: z.ZodObject<{
         ask: "ask";
         allow: "allow";
     }>;
-    purge: z.ZodEnum<{
+    purge: z.ZodPipe<z.ZodEnum<{
         deny: "deny";
         ask: "ask";
-        manual: "manual";
         confirm: "confirm";
-    }>;
+        manual: "manual";
+    }>, z.ZodTransform<"deny" | "confirm" | "manual", "deny" | "ask" | "confirm" | "manual">>;
 }, z.core.$strip>;
 export type AgentPermissions = z.infer<typeof AGENT_PERMISSIONS>;
 export type AgentAction = Exclude<keyof AgentPermissions, 'enabled'>;
@@ -102,12 +103,12 @@ export declare const CONFIG_VALUE: z.ZodObject<{
             ask: "ask";
             allow: "allow";
         }>;
-        purge: z.ZodEnum<{
+        purge: z.ZodPipe<z.ZodEnum<{
             deny: "deny";
             ask: "ask";
-            manual: "manual";
             confirm: "confirm";
-        }>;
+            manual: "manual";
+        }>, z.ZodTransform<"deny" | "confirm" | "manual", "deny" | "ask" | "confirm" | "manual">>;
     }, z.core.$strip>>;
     orphanPreviewLimit: z.ZodNumber;
     maxAttachmentBytes: z.ZodNumber;

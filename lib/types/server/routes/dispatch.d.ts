@@ -1,8 +1,8 @@
-import type { DeleteDeps } from '../deps.js';
+import type { AttachmentScopeOption, DeleteDeps } from '../deps.js';
 import { type PurgeSelections } from './purge-selections.js';
 import { type BinaryResponse, type JsonBody, type RouteContext, type RouteSpec, type SliceDeps } from './route-table.js';
 /** 适配器归一后的一次请求：`rest` 是插件前缀之后的段名（如 `/list`）。 */
-export interface ApiInput extends Pick<RouteContext, 'prepareApply'> {
+export interface ApiInput extends Pick<RouteContext, 'prepareApply'>, AttachmentScopeOption {
     readonly method: string;
     readonly rest: string;
     readonly search: URLSearchParams;

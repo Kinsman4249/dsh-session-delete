@@ -2,7 +2,7 @@
  * 取数通道的**传输引擎**（从 remote.ts 拆出）：同源 fetch 一次往返 → 落地面 `RemoteOutcome`，
  * 永不抛；超时、调用方取消、非信封诊断与值形状闸都在这里收口（无 raw 层）。
  */
-import type { ROUTES } from '../../shared/routes.js';
+import { type AttachmentScope, type ROUTES } from '../../shared/routes.js';
 import { type RemoteFailure, type WireValueGuard } from '../../shared/wire.js';
 /** 一次请求的线上落地面：成功带值、失败带信封三件；两层都只此一种形状。 */
 export type RemoteOutcome<T> = {
@@ -29,7 +29,7 @@ export declare const CALLER_ABORT_MESSAGE = "\u53D6\u6570\u901A\u9053\u6253\u4E0
 export declare const CHANNEL_SHAPE_MESSAGE = "\u53D6\u6570\u901A\u9053\u56DE\u7684\u503C\u5F62\u72B6\u4E0D\u5BF9";
 /** 一次 HTTP 往返 → 落地面，**永不抛**：打不通、超时、非信封、值形状不对都归 `{ ok:false, failure }`；业务失败原样返回。
  *  超时用**自己的** `AbortController`，从发出算到正文读完；调用方 `signal` 与之联动，谁先 abort 都打断这一趟。 */
-export declare function requestOutcome<T>(route: RouteSeg, payload: Record<string, unknown>, guard: WireValueGuard<T>, timeoutMs: number, signal?: AbortSignal): Promise<RemoteOutcome<T>>;
+export declare function requestOutcome<T>(route: RouteSeg, payload: Record<string, unknown>, guard: WireValueGuard<T>, timeoutMs: number, signal?: AbortSignal, attachmentScope?: AttachmentScope): Promise<RemoteOutcome<T>>;
 /** `createHttpRemote` 的可选覆盖：**生产不传**（按段用两档上限）。存在只为让超时支在测试里真的跑到，不必等 30/120 秒。 */
 export interface HttpRemoteOptions {
     readonly timeoutMs?: number;

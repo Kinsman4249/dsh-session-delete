@@ -1,6 +1,6 @@
 import { type BusyGate } from '../write/index.js';
 import { type SessionDeleteRemote, type TrashDetailLike, type TrashEntryLike } from '../../api/remote.js';
-import type { TrashEntryWire } from '../../../shared/wire.js';
+import { type TrashEntryWire } from '../../../shared/wire.js';
 import type { PanelTabController } from './use-panel-tab.js';
 import { type TrashQuery } from './use-trash-query.js';
 /** 待确认的动作：一条、整个回收站、或多选一批（`ids` 已按清单顺序排好）；类型归状态机。 */
@@ -21,7 +21,7 @@ export type PendingAction = {
  */
 export interface TrashPanelControllerInput {
     /** `progress` 不在这里读：slice 按「自己读或向下转发的」收——座位吃 `OneShotDeps`（含认领轮询那一格）。 */
-    deps: Pick<SessionDeleteRemote, 'detail' | 'applyOutcomes' | 'progress'>;
+    deps: Pick<SessionDeleteRemote, 'detail' | 'entry' | 'applyOutcomes' | 'progress'>;
     gate: BusyGate;
     query: Pick<TrashQuery, 'list' | 'reload' | 'emptyTrash' | 'noteAttachmentCleanup'>;
     ordered: readonly TrashEntryLike[];

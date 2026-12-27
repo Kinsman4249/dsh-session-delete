@@ -19,7 +19,7 @@ export declare const TRASH_ENTRY_SCHEMA: z.ZodObject<{
     parentEntryId: z.ZodOptional<z.ZodString>;
     label: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
-/** 附件清理读数：`skipped` 有值 = 部分或整体没清，`removed` 仍可能 > 0（跳过不是失败）。 */
+/** 附件与请求图片缓存清理读数：`skipped` 有值 = 部分或整体没清，`removed` 仍可能 > 0（跳过不是失败）。 */
 export declare const ATTACHMENT_CLEANUP_SCHEMA: z.ZodObject<{
     removed: z.ZodNumber;
     freedBytes: z.ZodNumber;

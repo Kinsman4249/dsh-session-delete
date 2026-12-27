@@ -68,7 +68,7 @@ export declare function useConfigSettings(forms: ConfigForms, agentMode: boolean
         preview: "deny" | "ask" | "allow";
         trash: "deny" | "ask" | "allow";
         restore: "deny" | "ask" | "allow";
-        purge: "deny" | "ask" | "manual" | "confirm";
+        purge: "deny" | "confirm" | "manual";
     };
     readonly inherited: {
         enabled?: boolean | undefined;
@@ -76,7 +76,7 @@ export declare function useConfigSettings(forms: ConfigForms, agentMode: boolean
         preview?: "deny" | "ask" | "allow" | undefined;
         trash?: "deny" | "ask" | "allow" | undefined;
         restore?: "deny" | "ask" | "allow" | undefined;
-        purge?: "deny" | "ask" | "manual" | "confirm" | undefined;
+        purge?: "deny" | "confirm" | "manual" | undefined;
     };
     readonly user: Record<string, unknown>;
     readonly stalePermissions: Set<"list" | "restore" | "purge" | "preview" | "trash" | "enabled">;

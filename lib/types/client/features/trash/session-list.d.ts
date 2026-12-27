@@ -31,6 +31,12 @@ export interface SessionRowView {
     readonly checkLabel: string;
     readonly failure: string | null;
     readonly actions: ReactNode;
+    /** 多选态行内「预览」的可及名（含标题）：换详情，不改变勾选。 */
+    readonly previewLabel: string;
+    /** 多选态行内「预览」的可见短文案。 */
+    readonly previewText: string;
+    /** 多选态预览这一行（宽档更新右栏 / 窄档下钻），与勾选互不影响。 */
+    readonly onPreview: () => void;
     /** 点行 = 选中看详情；多选态由本模块先拦成「勾 / 取消这一条」。 */
     readonly onSelect: () => void;
 }

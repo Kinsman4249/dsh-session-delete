@@ -1,11 +1,11 @@
 import { type SearchPreviewState } from './use-search.js';
 import type { SessionDeleteRemote } from '../../api/remote.js';
 import type { SearchBodyHitWire, SearchPreviewWire, SearchScopeWire } from '../../../shared/wire.js';
-import type { BodyResultRow, ResultRow, TitleResultRow } from './search-results.js';
-/** 「在完整详情中打开」要用的落点：命中会话 + 消息下标 + 命中消息时间（拿不到时间时为 `null`）。 */
+import type { BodyResultRow, ResultRow, SessionIdResultRow, TitleResultRow } from './search-results.js';
+/** 「在完整详情中打开」要用的落点：命中会话 + 消息下标（非消息命中为 `null`）+ 命中消息时间（拿不到时间时为 `null`）。 */
 export interface OpenTarget {
     readonly rowId: string;
-    readonly messageIndex: number;
+    readonly messageIndex: number | null;
     readonly time: number | null;
 }
 /** 预览导航的三格：位置 / 相邻是否存在 / 两个动作（由服务端相邻命中下标驱动）。 */
@@ -40,8 +40,8 @@ export interface SearchViewStateInput<TSelection> {
      * 原先这里还私存一份 `savedPickRef`，与面板壳的 ref、视图的 capture 回调各存一份，三处都能写。
      */
     readonly restorePoint: SearchRestorePoint<TSelection>;
-    /** 自动选中标题命中行时，把右栏喂成那条的正常详情。 */
-    readonly selectTitleRow: (row: TitleResultRow) => void;
+    /** 自动选中标题 / 会话 id 命中行时，把右栏喂成那条的正常详情。 */
+    readonly selectTitleRow: (row: TitleResultRow | SessionIdResultRow) => void;
 }
 /** 进入检索前的那一层视图态：谁捕获、存哪、怎么还原都归调用方；这里只留三个动作。 */
 export interface SearchRestorePoint<TSelection> {

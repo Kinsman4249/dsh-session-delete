@@ -13,8 +13,10 @@ export declare const HEAD_META_FACT: CSSProperties;
 /** 保持超过 300ms 才出「正在读…」：本地读数通常在这之前落地；与宿主慢扫描提示同档。 */
 export declare const HOLD_NOTICE_DELAY_MS = 300;
 export declare const HOLD_NOTICE: CSSProperties;
-/** 会话信息弹层属性表的一行（标签 + 值）：长串省略、全称走 `title`。 */
+/** 会话信息弹层属性表的一行（标签 + 值）：值可换成多行完整显示，不靠悬停看全。 */
 export declare const META_LABEL: CSSProperties;
+/** 值单元格：正文吃满剩余宽度，右侧留给复制钮；`alignItems: flex-start` 让钮跟着首行走。 */
+export declare const META_ROW: CSSProperties;
 export declare const META_VALUE: CSSProperties;
 export declare const META_CODE: CSSProperties;
 /** 会话信息弹层的计量网格格（标签 + 值）。 */

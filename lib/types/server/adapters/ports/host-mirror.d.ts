@@ -6,11 +6,18 @@
  * 为什么与端口分开：镜像随宿主版本走，端口随本仓语义走，两者的变更节奏不该同一条 diff。
  */
 import type { AgentHandleStore } from './agent-handles.js';
-/** Workspace 实体的最小面：按方法面判，不按 constructor.name 判。出处：asar `dsh-workspace/lib/index.js` 的 `Workspace` 声明（运行时实体名 `WorkspaceEntity`）。 */
+/** `ctx.workspaceRegistry.environments` 的最小面（0.4.0 起）：默认环境的主目录由这里读。 */
+export interface EnvironmentStoreLike {
+    mainDirectory(id: string): string;
+}
+/** Workspace 实体的最小面：按方法面判，不按 constructor.name 判。0.4.0 起工作区只带默认环境 id，
+ *  `path` 已随环境迁移删除；更早的宿主仍带 `path`，两个读法由 {@link workspaceMainDirectoryOf} 收口。 */
 export interface WorkspaceEntityLike {
     readonly id: string;
-    /** 规范目录路径（`fs.realpath`）；与 `Workspace.path` 同一格，`projectOrder` 的原料。 */
-    readonly path: string;
+    /** 0.4.0 前的规范目录路径；新宿主没有这一格。 */
+    readonly path?: string;
+    /** 0.4.0 起的默认环境 id；旧宿主没有这一格。 */
+    readonly defaultEnvironmentId?: string;
     readonly sessionIds: readonly string[];
     detachSession(sessionId: string): Promise<void>;
     attachSession(sessionId: string): Promise<void>;
@@ -20,6 +27,8 @@ export interface WorkspaceEntityLike {
 export interface WorkspaceRegistryLike {
     list(): WorkspaceEntityLike[];
     get(id: string): WorkspaceEntityLike | undefined;
+    /** 0.4.0 起的环境读面；旧宿主没有 ⇒ 回退实体的 `path`。 */
+    readonly environments?: EnvironmentStoreLike | null;
     readonly archivedSessionIds: readonly string[];
     unarchiveSession(sessionId: string): Promise<void>;
     archiveSession(sessionId: string, options?: {
@@ -28,6 +37,11 @@ export interface WorkspaceRegistryLike {
     /** 置顶写面（旧宿主可能没有；调用方按缺席 no-op 处理）。出处同 `archiveSession`。 */
     unpinSession?(sessionId: string): Promise<void>;
 }
+/**
+ * 工作区主目录的跨代读法（`projectOrder` 的原料）：0.4.0 起改向默认环境要主目录，
+ * 更早的宿主没有环境表，仍读实体自带的 `path`。两代都没有才回 `undefined`，调用方不得拿 `_no-cwd` 顶替。
+ */
+export declare function workspaceMainDirectoryOf(registry: WorkspaceRegistryLike, workspace: WorkspaceEntityLike): string | undefined;
 /** 会话 header 的窄镜像（保留原始对象传给缓存生命周期比对）。 */
 export interface SessionHeaderLike {
     readonly id?: string;
@@ -35,6 +49,8 @@ export interface SessionHeaderLike {
     readonly parentSession?: string;
     readonly origin?: string;
     readonly createdAt?: number;
+    /** 宿主持久化 header 的 fork 继承标记；旧宿主或缺失 header 不带此字段，不伪造 `false`。 */
+    readonly isSeeded?: boolean;
 }
 /** `ctx.sessions` 的最小面：`get(id)` 取会话（header 供公开 header 读面用），`liveEntryFor(session).detach()` 摘活体。
  *  出处：asar `dsh-session/lib/index.js` 的 `SessionStore.get` / `liveEntryFor` / `detachEntered`；detach 是宿主 owner 自己的摘除路
@@ -177,12 +193,14 @@ export interface HostCtxLike {
  *  供归档档读面，两者都是可选成员（旧宿主缺席，降级/失败口径归 `HostCorpusPort` 的成员注释）。 */
 export interface SessionQueryLike {
     listSessions(signal?: unknown): Promise<readonly {
+        readonly live?: boolean;
         readonly header?: {
             readonly id?: string;
             readonly cwd?: string;
             readonly parentSession?: string;
             readonly origin?: string;
             readonly createdAt?: number;
+            readonly isSeeded?: boolean;
         };
     }[]>;
     filterSessions(filters: readonly {

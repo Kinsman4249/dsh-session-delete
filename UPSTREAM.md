@@ -1,19 +1,19 @@
 # Upstream
 
 - Package: `@xrn1997/dsh-session-delete`
-- Pinned version: `0.23.0` (macOS `desktop` branch `macos-desktop`)
+- Pinned version: `0.24.3` (macOS `desktop` branch `macos-desktop`)
 - Upstream source: https://github.com/xrn1997/dsh-session-delete
-- Baseline tag: `upstream/0.23.0`
-- Pristine tarball: `xrn1997-dsh-session-delete-0.23.0.tgz`
-- npm shasum: `24dfa009f6d38f0303f6d12f2cefce397e9fa056`
+- Baseline tag: `upstream/0.24.3`
+- Pristine tarball: `xrn1997-dsh-session-delete-0.24.3.tgz`
+- npm shasum: `47695c5a292f93f7c1c4ed260642ebdc3ca1e0f9`
 - npm integrity:
-  `sha512-2lmyDL7qOM4TT[...]+Vr6KV39dZm5A==`
+  `sha512-yoV/OHmmpfIM4VeKSrp2HyV0h6baAEpElriBdf3mJQJyCA3QyxNZ7cBjHYcUJYpD1wY9lbGq5hJu8HGUUWybTg==`
 - Local changes: none yet.
 
 Profile divergence: the Linux `web` profile uses 0.22.0; the macOS `desktop`
-profile docs use 0.23.0. The Linux baseline is `main` with tag
+profile uses 0.24.3. The Linux baseline is `main` with tag
 `upstream/0.22.0`; the macOS baseline is `macos-desktop` with tag
-`upstream/0.23.0`. Refresh only when a DSH update causes an incompatibility.
+`upstream/0.24.3`. Refresh only when a DSH update causes an incompatibility.
 
 Refresh procedure:
 

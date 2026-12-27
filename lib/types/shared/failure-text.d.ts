@@ -7,7 +7,7 @@
  * Node 半根本不知道看页面的是谁。和写入进度的步骤码同一条思路：码过线，文案归浏览器半。
  */
 /** 失败文案的码。**增一个码要同时补 8 份字典的 `failure.<码>`**（类型闸在浏览器半的映射表上）。 */
-export declare const FAILURE_TEXT_CODES: readonly ["entry-missing", "trash-dir-missing", "session-missing", "session-dir-missing", "project-missing", "session-running", "log-unreadable", "log-too-large", "archive-unreadable", "service-missing", "store-missing", "corpus-unavailable", "cleanup-logs", "cleanup-objects", "cleanup-proof", "cleanup-recheck", "orphan-refs", "orphan-objects", "attachment-unreadable", "attachment-too-large", "ledger-failed", "move-refused", "rollback-incomplete", "workspace-changed", "filter-changed", "selection-changed", "orphan-scan-unavailable", "projection-unavailable", "preview-unavailable", "preview-too-large", "receipt-missing", "receipt-null", "bad-request", "bad-method", "route-missing", "operation-failed", "channel-timeout", "channel-aborted", "channel-unreachable", "channel-shape", "channel-not-envelope", "unauthenticated", "untrusted-origin"];
+export declare const FAILURE_TEXT_CODES: readonly ["entry-missing", "trash-dir-missing", "session-missing", "session-dir-missing", "project-missing", "session-running", "log-unreadable", "log-too-large", "archive-unreadable", "service-missing", "store-missing", "corpus-unavailable", "cleanup-logs", "cleanup-objects", "cleanup-proof", "cleanup-recheck", "orphan-refs", "orphan-objects", "orphan-cache", "attachment-unreadable", "attachment-too-large", "ledger-failed", "move-refused", "rollback-incomplete", "workspace-changed", "filter-changed", "selection-changed", "orphan-scan-unavailable", "projection-unavailable", "preview-unavailable", "preview-too-large", "receipt-missing", "receipt-null", "bad-request", "bad-method", "route-missing", "operation-failed", "channel-timeout", "channel-aborted", "channel-unreachable", "channel-shape", "channel-not-envelope", "unauthenticated", "untrusted-origin"];
 export type FailureTextCode = (typeof FAILURE_TEXT_CODES)[number];
 /**
  * 插值参数：标量（id / 路径 / 字节数 / 宿主服务名 / 底层 cause 原文）或**字符串数组**（原因清单）。
@@ -24,5 +24,7 @@ export declare const FAILURE_TEXT_DETAILS_KEY = "text";
 export declare function failureText(code: FailureTextCode, params?: FailureTextParams): FailureText;
 /** 运行期判形：认不出（老服务端 / 新码 / 脏值）就走回退原文，不往上抛。 */
 export declare function isFailureText(value: unknown): value is FailureText;
+/** 单个值是不是已知的失败文案码（工具回执只带码不带参；带占位参数的文案需调用方自行回退，别直接缺参渲染）。 */
+export declare function isFailureTextCode(value: unknown): value is FailureTextCode;
 /** 给任意抛出物挂文案码（不动 message）：端口层不能 import `server/errors.ts`，但 `details.text` 的读法只有一处。 */
 export declare function attachFailureText<T extends object>(error: T, text: FailureText): T;

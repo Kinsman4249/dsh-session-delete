@@ -46,6 +46,12 @@ export declare const ROUTES: {
         readonly method: "POST";
         readonly body: "entry";
     };
+    /** 纯读：按条目 id 从清册取一行（不读日志）；打开摘要之外的原会话 / 子会话时用。 */
+    readonly entry: {
+        readonly path: "/entry";
+        readonly method: "POST";
+        readonly body: "entryRef";
+    };
     /** 一组 id 上的同一个动作；批量已选清单的子会话计数也走这里（`action: 'count'`，纯读语义）。 */
     readonly apply: {
         readonly path: "/apply";
@@ -76,13 +82,13 @@ export declare const ROUTES: {
         readonly method: "GET";
         readonly body: "query";
     };
-    /** 纯读：扫全部引用源与附件库 `objects`，报无引用图片的数量、字节与预览清单。 */
+    /** 纯读：扫全部引用源与附件库（图片、普通文件及别名），报无引用附件的数量、字节与预览清单；另附请求图片缓存占用。 */
     readonly attachmentOrphans: {
         readonly path: "/attachment-orphans";
         readonly method: "GET";
         readonly body: "none";
     };
-    /** 聚合清理：只删 `objects` 下无引用的图片，回 `AttachmentCleanupWire`。 */
+    /** 聚合清理：删无引用的图片/普通文件（含文件名别名）并失效请求图片缓存，回 `AttachmentCleanupWire`。 */
     readonly attachmentClean: {
         readonly path: "/attachment-clean";
         readonly method: "POST";
@@ -167,6 +173,15 @@ export declare const ROUTES: {
 /** 段名 → 那一段的路径；类型闸与运行期键集比对都跟着这张表走。 */
 export type RouteName = (typeof ROUTES)[keyof typeof ROUTES]['path'];
 export type ApplyAction = 'delete' | 'restore' | 'purge' | 'count' | 'orphan-clean' | 'unarchive';
+/** 只声明页面确认过的清理范围，不承担鉴权。旧页面没有这个头，只能看和清图片副本。 */
+export declare const ATTACHMENT_SCOPE_HEADER = "x-dsh-session-delete-attachments";
+export declare const ATTACHMENT_SCOPE: z.ZodEnum<{
+    images: "images";
+    "images-files-cache": "images-files-cache";
+    "cache-only": "cache-only";
+}>;
+export type AttachmentScope = z.infer<typeof ATTACHMENT_SCOPE>;
+export declare function usesAttachmentScope(path: string, action: unknown): boolean;
 /** 请求参数名：浏览器半发、Node 半读，同名同义；附件段是 query 参数。 */
 export declare const PARAMS: {
     readonly entryId: "entryId";
@@ -223,6 +238,9 @@ export declare const BODY_SCHEMAS: {
     readonly entry: z.ZodObject<{
         entryId: z.ZodString;
         before: z.ZodOptional<z.ZodNumber>;
+    }, z.core.$strip>;
+    readonly entryRef: z.ZodObject<{
+        entryId: z.ZodString;
     }, z.core.$strip>;
     readonly apply: z.ZodObject<{
         action: z.ZodEnum<{

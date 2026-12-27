@@ -52,7 +52,7 @@ export declare function MaintenanceFailure({ slot, message, busy, t, onRetry, }:
     t: Translate;
     onRetry: () => void;
 }): ReactElement;
-export type MaintenanceCountKey = 'maintenance.orphans.count' | 'maintenance.attachments.count' | 'maintenance.projection.count';
+export type MaintenanceCountKey = 'maintenance.orphans.count' | 'maintenance.attachments.count' | 'maintenance.attachments.navCount' | 'maintenance.projection.count';
 /** 左栏项目分三组：批量写、检查与清理、设置。分组只改导航的组织方式，不改变右栏的档位与状态归属。 */
 export type NavGroup = 'write' | 'check' | 'config';
 /** 导航与页头使用同一份检查状态。 */

@@ -538,6 +538,15 @@ export declare const SEARCH_TITLE_HIT_SCHEMA: z.ZodObject<{
     ranges: z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
     isChild: z.ZodBoolean;
 }, z.core.$strip>;
+/** 会话 id 命中：与标题命中同为元数据命中（没有消息位置，不读日志），`snippet` 是 id 本身。 */
+export declare const SEARCH_SESSION_ID_HIT_SCHEMA: z.ZodObject<{
+    kind: z.ZodLiteral<"sessionId">;
+    rowId: z.ZodString;
+    groupId: z.ZodString;
+    snippet: z.ZodString;
+    ranges: z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+    isChild: z.ZodBoolean;
+}, z.core.$strip>;
 export declare const SEARCH_BODY_HIT_SCHEMA: z.ZodObject<{
     kind: z.ZodLiteral<"body">;
     role: z.ZodUnion<readonly [z.ZodLiteral<"user">, z.ZodLiteral<"assistant">]>;
@@ -555,10 +564,18 @@ export declare const SEARCH_SKIPPED_SCHEMA: z.ZodObject<{
     groupId: z.ZodString;
     reason: z.ZodUnion<readonly [z.ZodLiteral<"unreadable">, z.ZodLiteral<"too-large">]>;
 }, z.core.$strip>;
-/** 检索的一页：标题命中只出首页；正文命中按游标续扫——游标为空即扫完。 */
+/** 检索的一页：标题与会话 id 命中只出首页；正文命中按游标续扫——游标为空即扫完。 */
 export declare const SEARCH_PAGE_SCHEMA: z.ZodObject<{
     titleHits: z.ZodArray<z.ZodObject<{
         kind: z.ZodLiteral<"title">;
+        rowId: z.ZodString;
+        groupId: z.ZodString;
+        snippet: z.ZodString;
+        ranges: z.ZodArray<z.ZodTuple<[z.ZodNumber, z.ZodNumber], null>>;
+        isChild: z.ZodBoolean;
+    }, z.core.$strip>>;
+    sessionIdHits: z.ZodArray<z.ZodObject<{
+        kind: z.ZodLiteral<"sessionId">;
         rowId: z.ZodString;
         groupId: z.ZodString;
         snippet: z.ZodString;
@@ -616,14 +633,27 @@ export declare const SEARCH_PREVIEW_SCHEMA: z.ZodObject<{
 }, z.core.$strip>;
 export declare const ATTACHMENT_ORPHAN_ITEM_SCHEMA: z.ZodObject<{
     attachmentId: z.ZodString;
+    kind: z.ZodOptional<z.ZodUnion<readonly [z.ZodLiteral<"image">, z.ZodLiteral<"file">]>>;
+    name: z.ZodOptional<z.ZodString>;
     bytes: z.ZodNumber;
 }, z.core.$strip>;
-/** 孤儿附件报告：任何一处引用源读不出时不返回这一形状，而是 `io` 失败——不拿 0 冒充「没有孤儿」。 */
+/** 请求图片派生缓存的实测占用（可整体失效，见 `cache/attachments/request-images`）。 */
+export declare const REQUEST_IMAGE_CACHE_REPORT_SCHEMA: z.ZodObject<{
+    files: z.ZodNumber;
+    bytes: z.ZodNumber;
+}, z.core.$strip>;
+/** 孤儿附件报告：任何一处引用源读不出时不返回这一形状，而是 `io` 失败——不拿 0 冒充「没有孤儿」；`cache` 是请求图片缓存占用，缺席不当 0。 */
 export declare const ATTACHMENT_ORPHAN_REPORT_SCHEMA: z.ZodObject<{
     count: z.ZodNumber;
     totalBytes: z.ZodNumber;
     items: z.ZodArray<z.ZodObject<{
         attachmentId: z.ZodString;
+        kind: z.ZodOptional<z.ZodUnion<readonly [z.ZodLiteral<"image">, z.ZodLiteral<"file">]>>;
+        name: z.ZodOptional<z.ZodString>;
+        bytes: z.ZodNumber;
+    }, z.core.$strip>>;
+    cache: z.ZodOptional<z.ZodObject<{
+        files: z.ZodNumber;
         bytes: z.ZodNumber;
     }, z.core.$strip>>;
 }, z.core.$strip>;

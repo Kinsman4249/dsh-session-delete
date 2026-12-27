@@ -12,14 +12,14 @@ export declare const Config: Schema<Schemastery.ObjectS<NoInfer<{
         preview: Schema<"deny" | "ask" | "allow", "deny" | "ask" | "allow", "defined">;
         trash: Schema<"deny" | "ask" | "allow", "deny" | "ask" | "allow", "defined">;
         restore: Schema<"deny" | "ask" | "allow", "deny" | "ask" | "allow", "defined">;
-        purge: Schema<"deny" | "ask" | "manual" | "confirm", "deny" | "ask" | "manual" | "confirm", "defined">;
+        purge: Schema<"deny" | "ask" | "confirm" | "manual", "deny" | "ask" | "confirm" | "manual", "defined">;
     }>>, Schemastery.ObjectT<NoInfer<{
         enabled: Schema<boolean, boolean, "defined">;
         list: Schema<"deny" | "ask" | "allow", "deny" | "ask" | "allow", "defined">;
         preview: Schema<"deny" | "ask" | "allow", "deny" | "ask" | "allow", "defined">;
         trash: Schema<"deny" | "ask" | "allow", "deny" | "ask" | "allow", "defined">;
         restore: Schema<"deny" | "ask" | "allow", "deny" | "ask" | "allow", "defined">;
-        purge: Schema<"deny" | "ask" | "manual" | "confirm", "deny" | "ask" | "manual" | "confirm", "defined">;
+        purge: Schema<"deny" | "ask" | "confirm" | "manual", "deny" | "ask" | "confirm" | "manual", "defined">;
     }>>, "defined">;
     orphanPreviewLimit: Schema<number, number, "defined">;
     maxAttachmentBytes: Schema<number, number, "defined">;
@@ -31,14 +31,14 @@ export declare const Config: Schema<Schemastery.ObjectS<NoInfer<{
         preview: Schema<"deny" | "ask" | "allow", "deny" | "ask" | "allow", "defined">;
         trash: Schema<"deny" | "ask" | "allow", "deny" | "ask" | "allow", "defined">;
         restore: Schema<"deny" | "ask" | "allow", "deny" | "ask" | "allow", "defined">;
-        purge: Schema<"deny" | "ask" | "manual" | "confirm", "deny" | "ask" | "manual" | "confirm", "defined">;
+        purge: Schema<"deny" | "ask" | "confirm" | "manual", "deny" | "ask" | "confirm" | "manual", "defined">;
     }>>, Schemastery.ObjectT<NoInfer<{
         enabled: Schema<boolean, boolean, "defined">;
         list: Schema<"deny" | "ask" | "allow", "deny" | "ask" | "allow", "defined">;
         preview: Schema<"deny" | "ask" | "allow", "deny" | "ask" | "allow", "defined">;
         trash: Schema<"deny" | "ask" | "allow", "deny" | "ask" | "allow", "defined">;
         restore: Schema<"deny" | "ask" | "allow", "deny" | "ask" | "allow", "defined">;
-        purge: Schema<"deny" | "ask" | "manual" | "confirm", "deny" | "ask" | "manual" | "confirm", "defined">;
+        purge: Schema<"deny" | "ask" | "confirm" | "manual", "deny" | "ask" | "confirm" | "manual", "defined">;
     }>>, "defined">;
     orphanPreviewLimit: Schema<number, number, "defined">;
     maxAttachmentBytes: Schema<number, number, "defined">;

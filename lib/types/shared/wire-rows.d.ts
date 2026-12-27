@@ -4,7 +4,7 @@
  */
 import { z } from 'zod';
 import { ATTACHMENT_CLEANUP_SCHEMA, PURGE_STATS_SCHEMA, TRASH_ENTRY_SCHEMA } from './apply-values.js';
-import { ARCHIVE_CHILD_VALUE, ARCHIVE_DETAIL_SCHEMA, ARCHIVE_LIST_VALUE, ARCHIVE_ROW_VALUE, ATTACHMENT_ORPHAN_ITEM_SCHEMA, ATTACHMENT_ORPHAN_REPORT_SCHEMA, CAPABILITIES_SCHEMA, FILTER_MOVE_SCOPE, FILTER_PREVIEW_GROUP_SCHEMA, FILTER_PREVIEW_ITEM_SCHEMA, ORPHAN_PROJECT_GROUP_SCHEMA, ORPHAN_REPORT_SCHEMA, PROJECTION_CACHE_CLEANUP_SCHEMA, PROJECTION_CACHE_ORPHAN_REPORT_SCHEMA, PURGE_SELECTION_VALUE, RELEASE_PREVIEW_VALUE, ROW_TITLE_SCHEMA, SEARCH_BODY_HIT_SCHEMA, SEARCH_PAGE_SCHEMA, SEARCH_PREVIEW_MESSAGE_SCHEMA, SEARCH_PREVIEW_SCHEMA, SEARCH_SKIPPED_SCHEMA, SEARCH_TITLE_HIT_SCHEMA, SESSION_DETAIL_BASE_SCHEMA, TRASH_DETAIL_ATTACHMENT_SCHEMA, TRASH_DETAIL_BLOCK_SCHEMA, TRASH_DETAIL_INJECTION_BLOCK_SCHEMA, TRASH_DETAIL_PROMPT_SCHEMA, TRASH_DETAIL_SCHEMA, TRASH_DETAIL_TEXT_BLOCK_SCHEMA, TRASH_DETAIL_TOOL_BLOCK_SCHEMA, TRASH_ROW_VALUE } from './wire-values.js';
+import { ARCHIVE_CHILD_VALUE, ARCHIVE_DETAIL_SCHEMA, ARCHIVE_LIST_VALUE, ARCHIVE_ROW_VALUE, ATTACHMENT_ORPHAN_ITEM_SCHEMA, ATTACHMENT_ORPHAN_REPORT_SCHEMA, CAPABILITIES_SCHEMA, FILTER_MOVE_SCOPE, FILTER_PREVIEW_GROUP_SCHEMA, FILTER_PREVIEW_ITEM_SCHEMA, ORPHAN_PROJECT_GROUP_SCHEMA, ORPHAN_REPORT_SCHEMA, PROJECTION_CACHE_CLEANUP_SCHEMA, PROJECTION_CACHE_ORPHAN_REPORT_SCHEMA, PURGE_SELECTION_VALUE, RELEASE_PREVIEW_VALUE, ROW_TITLE_SCHEMA, SEARCH_BODY_HIT_SCHEMA, SEARCH_PAGE_SCHEMA, SEARCH_PREVIEW_MESSAGE_SCHEMA, SEARCH_PREVIEW_SCHEMA, SEARCH_SESSION_ID_HIT_SCHEMA, SEARCH_SKIPPED_SCHEMA, SEARCH_TITLE_HIT_SCHEMA, SESSION_DETAIL_BASE_SCHEMA, TRASH_DETAIL_ATTACHMENT_SCHEMA, TRASH_DETAIL_BLOCK_SCHEMA, TRASH_DETAIL_INJECTION_BLOCK_SCHEMA, TRASH_DETAIL_PROMPT_SCHEMA, TRASH_DETAIL_SCHEMA, TRASH_DETAIL_TEXT_BLOCK_SCHEMA, TRASH_DETAIL_TOOL_BLOCK_SCHEMA, TRASH_ROW_VALUE } from './wire-values.js';
 export type TrashEntryWire = z.infer<typeof TRASH_ENTRY_SCHEMA>;
 /** `GET /list` 真正发出去的那一行：清册身份 + 现算现给的只读数（字段表住 `TRASH_ROW_VALUE`，
  *  判形与类型同源；只读数不落清册，「缺席」与「是 0」是两件事）。 */
@@ -78,26 +78,27 @@ export declare const ROW_TITLES_MAX_IDS = 200;
 type ReadonlyDeep<T> = T extends readonly [infer A, infer B] ? readonly [ReadonlyDeep<A>, ReadonlyDeep<B>] : T extends readonly (infer U)[] ? readonly ReadonlyDeep<U>[] : T extends object ? {
     readonly [K in keyof T]: ReadonlyDeep<T[K]>;
 } : T;
-/** 一处命中 = 一条**命中消息**（同一消息里出现多次算一处）。标题命中**没有消息位置**，不产生预览。 */
+/** 一处命中 = 一条**命中消息**（同一消息里出现多次算一处）。标题 / 会话 id 命中**没有消息位置**，不产生预览。 */
 export type SearchTitleHitWire = ReadonlyDeep<z.infer<typeof SEARCH_TITLE_HIT_SCHEMA>>;
+export type SearchSessionIdHitWire = ReadonlyDeep<z.infer<typeof SEARCH_SESSION_ID_HIT_SCHEMA>>;
 export type SearchBodyHitWire = ReadonlyDeep<z.infer<typeof SEARCH_BODY_HIT_SCHEMA>>;
-/** 判别式联合：标题命中没有 `role/time/messageIndex`（用哨兵值冒充会误导读取方——类型层就不给）。 */
-export type SearchHitWire = SearchTitleHitWire | SearchBodyHitWire;
+/** 判别式联合：标题 / 会话 id 命中没有 `role/time/messageIndex`（用哨兵值冒充会误导读取方——类型层就不给）。 */
+export type SearchHitWire = SearchTitleHitWire | SearchSessionIdHitWire | SearchBodyHitWire;
 /** 被跳过的会话：单位是**会话**（与 `scanned/total` 同单位），读不出或超上限——不算命中、也不算失败。 */
 export type SearchSkippedWire = ReadonlyDeep<z.infer<typeof SEARCH_SKIPPED_SCHEMA>>;
-/** 检索的一页：标题命中只出首页；正文命中按游标续扫——游标为空即扫完。 */
+/** 检索的一页：标题与会话 id 命中只出首页；正文命中按游标续扫——游标为空即扫完。 */
 export type SearchPageWire = ReadonlyDeep<z.infer<typeof SEARCH_PAGE_SCHEMA>>;
 /** 预览里的一条消息：命中消息是开窗文本，邻句是截断文本。 */
 export type SearchPreviewMessageWire = ReadonlyDeep<z.infer<typeof SEARCH_PREVIEW_MESSAGE_SCHEMA>>;
 /** 命中预览的值：至多三条（前邻 / 命中 / 后邻），命中为首尾时少一格。 */
 export type SearchPreviewWire = ReadonlyDeep<z.infer<typeof SEARCH_PREVIEW_SCHEMA>>;
-/** 一次永久删除顺带或孤儿附件清理的附件读数（字段清单住 `ATTACHMENT_CLEANUP_SCHEMA`）。
+/** 一次永久删除顺带或孤儿附件清理的附件与请求图片缓存读数（字段清单住 `ATTACHMENT_CLEANUP_SCHEMA`）。
  *  `skipped` 有值 = 部分或整体没清，`removed` 仍可能 > 0；`failed` 是逐文件真出错的那几件。 */
 export type AttachmentCleanupWire = z.infer<typeof ATTACHMENT_CLEANUP_SCHEMA>;
-/** 孤儿附件报告里的一条：内容哈希 + 实测字节。没有原始文件名（附件库只存内容）。 */
+/** 孤儿附件报告里的一条：内容哈希 + kind + 实测字节；普通文件附带首个文件名别名供预览 / 下载。 */
 export type AttachmentOrphanItemWire = z.infer<typeof ATTACHMENT_ORPHAN_ITEM_SCHEMA>;
-/** 孤儿附件报告：数量、总字节与对象清单（供「维护」档预览，条数由 `orphanPreviewLimit` 限）。
- *  任何一处引用源读不出时不返回这一形状，而是 `io` 失败——不拿 0 冒充「没有孤儿」。 */
+/** 孤儿附件报告：数量、总字节与对象清单（供「维护」档预览，条数由 `orphanPreviewLimit` 限），另附请求图片缓存占用。
+ *  任何一处引用源或缓存读不出时不返回这一形状，而是 `io` 失败——不拿 0 冒充「没有孤儿」。 */
 export type AttachmentOrphanReportWire = z.infer<typeof ATTACHMENT_ORPHAN_REPORT_SCHEMA>;
 /** 清空回收站的聚合回执（字段清单住 `PURGE_STATS_SCHEMA`）；`attachments` 缺席 = 这一轮没有读数。 */
 export type PurgeStatsWire = z.infer<typeof PURGE_STATS_SCHEMA>;

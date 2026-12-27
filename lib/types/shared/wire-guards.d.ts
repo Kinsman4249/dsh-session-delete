@@ -4,11 +4,11 @@
  */
 import type { ApplyAction } from './routes.js';
 import type { ApplyOutcome, WriteProgressWire } from './wire-envelope.js';
-import type { ArchiveDetailWire, ArchiveListWire, AttachmentCleanupWire, AttachmentOrphanReportWire, FilterPreviewWire, OrphanReportWire, ProjectionCacheCleanupWire, ProjectionCacheOrphanReportWire, PurgeStatsWire, PurgeSelectionWire, ReleasePreviewWire, SearchPageWire, SearchPreviewWire, TrashDetailWire, TrashRowWire, CapabilitiesWire, ProjectionWarmWire, RowTitlesWire } from './wire-rows.js';
+import type { ArchiveDetailWire, ArchiveListWire, AttachmentCleanupWire, AttachmentOrphanReportWire, FilterPreviewWire, OrphanReportWire, ProjectionCacheCleanupWire, ProjectionCacheOrphanReportWire, PurgeStatsWire, PurgeSelectionWire, ReleasePreviewWire, SearchPageWire, SearchPreviewWire, TrashDetailWire, TrashEntryWire, TrashRowWire, CapabilitiesWire, ProjectionWarmWire, RowTitlesWire } from './wire-rows.js';
 export type WireValueGuard<T> = (value: unknown) => value is T;
 declare function isStringValue(value: unknown): value is string;
 declare function isFilterPreviewValue(value: unknown): value is FilterPreviewWire;
-/** 附件清理读数（`AttachmentCleanupWire`）：字段清单住 `ATTACHMENT_CLEANUP_SCHEMA`。 */
+/** 附件与请求图片缓存清理读数（`AttachmentCleanupWire`）：字段清单住 `ATTACHMENT_CLEANUP_SCHEMA`。 */
 declare function isAttachmentCleanupValue(value: unknown): value is AttachmentCleanupWire;
 /** 永久删除 / 清空的聚合回执（`PurgeStatsWire`）：字段清单住 `PURGE_STATS_SCHEMA`。 */
 declare function isPurgeStatsValue(value: unknown): value is PurgeStatsWire;
@@ -38,6 +38,7 @@ export declare const WIRE_VALUE_GUARDS: {
     ping: typeof isStringValue;
     capabilities: typeof isCapabilitiesValue;
     detail: (value: unknown) => value is TrashDetailWire;
+    entry: (value: unknown) => value is TrashEntryWire;
     apply: (value: unknown) => value is ApplyOutcome[];
     releasePreview: (value: unknown) => value is ReleasePreviewWire;
     purgeSelection: (value: unknown) => value is PurgeSelectionWire;

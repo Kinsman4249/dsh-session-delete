@@ -31,12 +31,14 @@ export interface FsPort {
     statFile: (p: string) => Promise<{
         size: number;
     }>;
+    /** 别名必须是对象的硬链接，或是内容摘要相同的普通文件（如对象已缺席的残留）。 */
+    verifyFileAlias: (alias: string, object: string, sha256: string) => Promise<void>;
     /** 删单个文件（不是目录）。危险能力，只挂到 `RemovalDeps` 上。 */
     removeFile: (p: string) => Promise<void>;
 }
 /** 动词的基础面：读与搬移都有，**不拿删除**。名单是运行期收窄的**唯一依据**：`src/server/routes/dispatch.ts` 的
  *  `coreDepsOf` 按它挑方法，所以「基础面不含删除」既在类型上、也在运行期成立。 */
-export declare const FS_CORE_METHODS: readonly ["exists", "ensureDir", "rename", "sizeOfDir", "listFiles", "listDirs", "realpath", "readFile", "readFileHead", "statFile"];
+export declare const FS_CORE_METHODS: readonly ["exists", "ensureDir", "rename", "sizeOfDir", "listFiles", "listDirs", "realpath", "readFile", "readFileHead", "statFile", "verifyFileAlias"];
 /** 删除能力（目录 / 单文件）：只挂在 `RemovalDeps` 与孤儿附件清理段上。 */
 export declare const FS_REMOVAL_METHODS: readonly ["removeDir", "removeFile"];
 /** 附件渲染：读一个文件的大小与有界头字节。 */
@@ -45,8 +47,8 @@ export declare const FS_ATTACHMENT_METHODS: readonly ["statFile", "readFile", "r
 export declare const FS_DETAIL_METHODS: readonly ["exists", "listFiles", "readFile", "statFile"];
 /** 对账：目录存在性、枚举、有界头读、量尺寸。**不读整本日志**——只要 header，`readFileHead` 就是为它长出来的口径。 */
 export declare const FS_RECONCILE_METHODS: readonly ["exists", "listDirs", "listFiles", "readFileHead", "sizeOfDir"];
-export declare const FS_REFERENCE_SCAN_METHODS: readonly ["exists", "listFiles", "listDirs", "readFile", "readFileHead", "statFile", "realpath"];
-export declare const FS_REFERENCE_SCAN_REMOVAL_METHODS: readonly ["exists", "listFiles", "listDirs", "readFile", "readFileHead", "statFile", "realpath", "removeFile"];
+export declare const FS_REFERENCE_SCAN_METHODS: readonly ["exists", "listFiles", "listDirs", "readFile", "readFileHead", "statFile", "realpath", "verifyFileAlias"];
+export declare const FS_REFERENCE_SCAN_REMOVAL_METHODS: readonly ["exists", "listFiles", "listDirs", "readFile", "readFileHead", "statFile", "realpath", "verifyFileAlias", "removeFile"];
 export type CoreFsPort = Pick<FsPort, (typeof FS_CORE_METHODS)[number]>;
 export type RemovalFsPort = CoreFsPort & Pick<FsPort, (typeof FS_REMOVAL_METHODS)[number]>;
 export type FsAttachmentPort = Pick<FsPort, (typeof FS_ATTACHMENT_METHODS)[number]>;

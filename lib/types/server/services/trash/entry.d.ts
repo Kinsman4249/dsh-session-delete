@@ -35,6 +35,8 @@ export declare const REQUIRED_ENTRY_FIELDS: {
     readonly title: "string";
     readonly sizeBytes: "number";
 };
+/** 按 id 从一份清册快照取行；不在快照里就是「回收站里没有这一条」。详情 / 子会话打开共用这一裁决。 */
+export declare function trashEntryOf(rows: readonly TrashEntry[], entryId: string): TrashEntry;
 /** 清册行 → 线上清册行形状（ADR-0003）。**显式字面量、不用 `...row`**：线上多一格必填时这里编译不过；`/list` 与详情的子会话摘要共用这一份（否则会有两份会漂移的投影）。 */
 export declare function entryWire(row: TrashEntry): TrashEntryWire;
 /** 条目 id = 删除时刻 + **已编码的会话目录段**（不是原始 session id）。调用方拿段的方式归 {@link sessionDirSegmentOf}。 */

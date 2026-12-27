@@ -15,7 +15,7 @@ import { type DelayedPrefetch } from '../../state/use-prefetch.js';
 import { type ListSelection } from './use-list-selection.js';
 /** 一档的依赖面：面板的两条读 + 一段 `/apply` + 清空 + 进度读（`progress` 面板自己不读，随座位的
  *  `OneShotDeps` 面向下转发，认领轮询归 `use-write-progress.ts`）；控制器/查询的输入是它的窄切片。 */
-export type PanelTabDeps = Pick<SessionDeleteRemote, 'list' | 'purgeSelection' | 'detail' | 'applyOutcomes' | 'emptyTrash' | 'archiveList' | 'archiveDetail' | 'progress' | 'releasePreview' | 'search' | 'searchPreview' | 'rowTitles'>;
+export type PanelTabDeps = Pick<SessionDeleteRemote, 'list' | 'purgeSelection' | 'detail' | 'entry' | 'applyOutcomes' | 'emptyTrash' | 'archiveList' | 'archiveDetail' | 'progress' | 'releasePreview' | 'search' | 'searchPreview' | 'rowTitles'>;
 /** 清单读数对视图的**共用两格**：行与「重读在飞」。空/缺/失败由各档视图按自己的状态选卡片。 */
 export interface PanelTabListView<R> {
     readonly rows: readonly R[] | null;
@@ -46,6 +46,17 @@ export interface PanelTabNavFace<R> {
         readonly active: boolean;
     }) => boolean;
 }
+/** 打开子会话的结果：opened = 已切到孩子视图；missing = 清册里没有；failed = 读清册失败；blocked = 当前导航被锁。 */
+export type ChildOpenOutcome = {
+    readonly kind: 'opened';
+} | {
+    readonly kind: 'missing';
+} | {
+    readonly kind: 'failed';
+    readonly message: string;
+} | {
+    readonly kind: 'blocked';
+};
 /** 一档控制器的**共有面**：详情主体 + 写闸 + 行失败落点；本档差异不进这里。 */
 export interface PanelTabController<R, S, D extends OutlineDetailLike> {
     readonly busy: boolean;
@@ -56,8 +67,8 @@ export interface PanelTabController<R, S, D extends OutlineDetailLike> {
     readonly loadingOlder: boolean;
     readonly olderFailure: string | null;
     readonly detailNav: DetailNav;
-    /** 打开父详情里的一个孩子（按 id 交接，两档同一面）；孩子视图的槽位与「单级」判据差异住各自控制器。 */
-    readonly openChild: (childId: string) => Promise<void>;
+    /** 按 id 打开一个子会话（摘要快路径 / 清册寻址归各档）；孩子视图的槽位与「单级」判据差异住各自控制器。 */
+    readonly openChild: (childId: string, signal?: AbortSignal) => Promise<ChildOpenOutcome>;
     /** 回到父详情（详情顶部那颗「返回父会话」）。 */
     readonly closeChild: () => void;
     readonly actionFailure: Readonly<Record<string, string>>;
@@ -115,6 +126,10 @@ export interface PanelTab<Q, R, S, D extends OutlineDetailLike, C extends PanelT
     readonly split: boolean;
     /** 窄档下详情栏该不该在 DOM 里（宽档恒真）。 */
     readonly detailMounted: boolean;
+    /** 窄档多选态是否正由行内「预览」临时打开详情（Esc / 返回先回清单，不退出多选）。 */
+    readonly previewOpen: boolean;
+    /** 行内「预览」：宽档读进右栏，窄档下钻详情；不改勾选。 */
+    readonly previewRow: (row: R) => void;
     /** 清单的活动行（行底色 / `aria-activedescendant` / 键盘落点读它）。 */
     readonly activeId: string | null;
     /** 清单排序方式：按文件夹分组（默认）/ 按时间倒序 / 按时间正序。两档各一份，切档不丢。 */
@@ -133,7 +148,7 @@ export interface PanelDetailNavInput<R> {
     readonly selected: R | null;
     /** 返回键的标题：两档口径不同（原文 / 显示名），判据仍住各自视图词汇。 */
     readonly parentTitle: (row: R) => string;
-    readonly openChild: (childId: string) => void | Promise<void>;
+    readonly openChild: (childId: string) => Promise<ChildOpenOutcome>;
     readonly prefetchChild: (childId: string) => void;
     readonly closeChild: () => void;
 }

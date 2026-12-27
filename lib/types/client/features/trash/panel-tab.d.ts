@@ -33,11 +33,9 @@ export interface ToolbarVisibility {
  */
 export declare function toolbarVisible({ hasRows, selectMode, searchQuery }: ToolbarVisibility): boolean;
 /** 总勾选框只算可见行。若有隐藏勾选，另列取消入口，合计与写入名单保持一致。 */
-export declare function SelectionFooterLead<R>({ selection, t, reviewAction, }: {
+export declare function SelectionFooterLead<R>({ selection, t }: {
     selection: ListSelection<R>;
     t: Translate;
-    /** 回收站档的“仅看已选”入口；归档档不传。 */
-    reviewAction?: ReactNode;
 }): ReactElement;
 interface PanelSelectionShortcutsInput<R> {
     readonly selection: ListSelection<R>;
@@ -47,6 +45,8 @@ interface PanelSelectionShortcutsInput<R> {
     readonly onSearchQuery: (next: string) => void;
     readonly onRun: () => void;
     readonly onAlt: () => void;
+    /** 窄档多选态打开了行内预览详情：Esc 先由下钻层返回清单，不退出多选。 */
+    readonly previewOpen: boolean;
 }
 /**
  * 面板两档共用的多选态快捷键：Esc 分层退出、Ctrl/⌘+A 全选可见、Delete 删除侧动作、Ctrl/⌘+Enter 恢复侧动作。

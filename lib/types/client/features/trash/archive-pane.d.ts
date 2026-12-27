@@ -27,6 +27,8 @@ export interface ArchiveListProps {
     selection: ListSelection<ArchiveRowWire>;
     groups: readonly ProjectGroup<ArchiveRowWire>[];
     controller: Pick<ArchivePanelController, 'selectRow' | 'unarchive' | 'deleteOne' | 'actionFailure' | 'busy'>;
+    /** 多选态行内「预览」：换右栏详情 / 窄档下钻，不改勾选。 */
+    previewRow: (row: ArchiveRowWire) => void;
     prefetch: DelayedPrefetch<ArchiveRowWire>;
     listRef: RefObject<HTMLDivElement | null>;
     /** 键盘契约（导航状态住档的装配线，窄档下钻时清单卸载也不丢 Esc 与焦点交还）。 */
@@ -38,7 +40,7 @@ export interface ArchiveListProps {
     noticeOverride?: ReactNode;
     t: Translate;
 }
-export declare function ArchiveList({ query, selection, groups, controller, prefetch, listRef, nav, activeId, onRetry, noticeOverride, t, }: ArchiveListProps): import("react").JSX.Element;
+export declare function ArchiveList({ query, selection, groups, controller, previewRow, prefetch, listRef, nav, activeId, onRetry, noticeOverride, t, }: ArchiveListProps): import("react").JSX.Element;
 export interface ArchiveFooterProps {
     selection: ListSelection<ArchiveRowWire>;
     readonly busy: boolean;
