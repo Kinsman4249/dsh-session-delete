@@ -17,6 +17,17 @@ Package name: `@Kinsman4249/dsh-session-delete` (upstream package `@xrn1997/dsh-
 - Pinned copy of upstream 0.24.3; local changes stay the upstream workspace-environment migration.
 - Release history and tags are in [CHANGELOG.md](CHANGELOG.md); legacy `linux-0.3` keeps 0.22.0 for DSH 0.3.
 
+## DSH compatibility
+
+Tested DeepSeek Harness versions and the release/branch to use for each:
+
+| DSH version | Release/branch to use | Verification notes |
+|---|---|---|
+| `0.4.0-rc.1` | `main`, release `v0.26.0` (package `0.24.3`) | Live `/list` route returns 200; workspace environment migration verified |
+| `0.3.0-rc.4` / `rc.5` | `linux-0.3` branch, package `0.22.0` | Legacy Linux web pin for DSH 0.3 |
+| `0.2.2-rc.2`, `0.2.2-rc.3`, `0.2.2-rc.5` | `main`, release `v0.26.0` (package `0.24.3`) | Desktop testing in Compatibility section |
+| `0.2.2-rc.2`, `0.2.3-alpha.4`, `0.3.0-rc.1` through `0.3.0-rc.3`, `0.4.0-alpha.1` | `main`, release `v0.26.0` (package `0.24.3`) | Isolated-home Web testing in Compatibility section |
+
 ![Trash panel](docs/screenshots/screenshot-01.png)
 
 _The Trash panel has Trash, Archive, and Maintenance tabs._
