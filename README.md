@@ -14,7 +14,7 @@ Package name: `@Kinsman4249/dsh-session-delete` (upstream package `@xrn1997/dsh-
 - Package renamed to `@Kinsman4249/dsh-session-delete`; bundle row, client module id, plugin and host export names, type declarations, metadata, and install docs updated.
 - README rewritten English-only in direct practical voice.
 - Existing icon.svg wired through exports metadata; metadata URLs point to Kinsman4249.
-- Pinned copy of upstream 0.24.3; local changes stay the upstream workspace-environment migration.
+- Pinned copy of upstream 0.24.3 with no local code changes; upstream 0.24.3 includes the workspace-environment migration.
 - Release history and tags are in [CHANGELOG.md](CHANGELOG.md); legacy `linux-0.3` keeps 0.22.0 for DSH 0.3.
 
 ## Pinning for cybersecurity
