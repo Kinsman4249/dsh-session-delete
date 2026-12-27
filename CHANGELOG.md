@@ -4,6 +4,14 @@ All notable changes to this repository are documented in this file.
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-27
+
+### Changed
+
+- Renamed the package to `@Kinsman4249/dsh-session-delete`; updated the bundle row, client module id, plugin and host export names, type declarations, package metadata, and README install commands.
+- Rewrote README.md in English-only direct voice.
+- Wired the existing icon.svg into exports metadata.
+
 ## [0.24.4] - 2026-12-27
 
 ### Changed
