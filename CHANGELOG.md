@@ -4,6 +4,12 @@ All notable changes to this repository are documented in this file.
 
 ## [Unreleased]
 
+## [0.26.2] - 2026-12-27
+
+### Changed
+
+- Added upstream attribution link to README.md naming xrn1997/dsh-session-delete and npm package @xrn1997/dsh-session-delete@0.24.3.
+
 ## [0.26.1] - 2026-12-27
 
 ### Added
