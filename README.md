@@ -1,210 +1,212 @@
-# dsh-session-delete
+# Session Delete
 
-[![CI](https://github.com/xrn1997/dsh-session-delete/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xrn1997/dsh-session-delete/actions/workflows/ci.yml)
-[![npm version](https://img.shields.io/npm/v/@xrn1997/dsh-session-delete.svg)](https://www.npmjs.com/package/@xrn1997/dsh-session-delete)
+[![CI](https://github.com/Kinsman4249/dsh-session-delete/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Kinsman4249/dsh-session-delete/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/@Kinsman4249/dsh-session-delete.svg)](https://www.npmjs.com/package/@Kinsman4249/dsh-session-delete)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Tested with DSH 0.2.2-rc.2 … 0.4.0-alpha.1](https://img.shields.io/badge/DSH-0.2.2--rc.2%20%E2%80%A6%200.4.0--alpha.1-brightgreen)](#兼容性)
+[![Tested with DSH 0.2.2-rc.2 to 0.4.0-alpha.1](https://img.shields.io/badge/DSH-0.2.2--rc.2%20to%200.4.0--alpha.1-brightgreen)](#compatibility)
 
-**给 DeepSeek Harness（DSH）补上「删除」。** DSH 原生只有「归档」：本插件把会话移进本机回收站、随时还原；彻底删除是另一件显式动作，永不自动过期。
+Session Delete adds the missing delete action to DeepSeek Harness (DSH). Stock DSH only archives sessions. This plugin moves them to a local trash where you can restore them any time. Permanent deletion is a separate, explicit action, and the trash never expires on its own.
 
-![回收站面板](docs/screenshots/screenshot-01.png)
+Package name: `@Kinsman4249/dsh-session-delete` (upstream package `@xrn1997/dsh-session-delete`).
 
-_回收站面板包含回收站、归档和维护。_
+![Trash panel](docs/screenshots/screenshot-01.png)
 
-- **要求**：DSH（兼容窗口见[兼容性](#兼容性)）· `Node.js >= 24`
-- **数据**：回收站只存本机（见[数据存储与安全](#数据存储与安全)）
+_The Trash panel has Trash, Archive, and Maintenance tabs._
 
-## 目录
+- Requirements: DSH (compatible window in [Compatibility](#compatibility)) and `Node.js >= 24`.
+- Data: the trash stays on this machine (see [Data storage and security](#data-storage-and-security)).
 
-- [安装](#安装)
-- [快速上手](#快速上手)
-- [功能](#功能)
-- [兼容性](#兼容性)
-- [数据存储与安全](#数据存储与安全)
-- [可调项](#可调项)
-- [常见问题](#常见问题)
-- [文档](#文档)
-- [贡献与许可](#贡献与许可)
+## Contents
 
-## 安装
+- [Install](#install)
+- [Quick start](#quick-start)
+- [Features](#features)
+- [Compatibility](#compatibility)
+- [Data storage and security](#data-storage-and-security)
+- [Configurable items](#configurable-items)
+- [FAQ](#faq)
+- [Docs](#docs)
+- [Contributing and license](#contributing-and-license)
+
+## Install
 
 ```bash
-dsh plugin --profile <profile> add @xrn1997/dsh-session-delete
+dsh plugin --profile <profile> add @Kinsman4249/dsh-session-delete
 ```
 
-装完查看侧栏「回收站」。入口未出现、未启用 HMR 或 Node 半有改动时重启宿主。
+After installing, check the sidebar for Trash. If the entry doesn't appear, HMR isn't active, or the Node half changed, restart the host.
 
-- **npm**（推荐）：预构建产物，秒装。
-- **GitHub Release**：从 Release 下载 `xrn1997-dsh-session-delete-<版本>.tgz`，按「离线分发」安装；不要用 URL `add`（bundled pnpm 拉 tarball 会失败）。
-- **离线分发**：`pnpm pack` 出 tarball，再 `dsh plugin --profile <profile> add ./xrn1997-dsh-session-delete-<版本>.tgz`。
+- npm (recommended): prebuilt output, installs quickly.
+- GitHub Release: download `Kinsman4249-dsh-session-delete-<version>.tgz` from Releases and install it offline. Don't use URL `add`; bundled pnpm fails when pulling a tarball.
+- Offline install: `pnpm pack` a tarball, then run `dsh plugin --profile <profile> add ./Kinsman4249-dsh-session-delete-<version>.tgz`.
 
-卸载只移除插件：`dsh plugin --profile <profile> remove @xrn1997/dsh-session-delete`。`$DSH_HOME/session-trash/` 里已有的回收站不会被自动清理。
+Uninstall removes only the plugin: `dsh plugin --profile <profile> remove @Kinsman4249/dsh-session-delete`. Existing trash under `$DSH_HOME/session-trash/` isn't cleaned automatically.
 
-## 快速上手
+## Quick start
 
-1. **移入一条**：会话行「⋯」→「移入回收站」，这条会话所在的组（含子会话）一起进回收站；顶部随后出现 6 秒的「撤销」提示，点它即恢复。
-2. **批量移入**：「⋯」→「多选」，默认勾选当前可选行。核对浮条里的名单后点「移入回收站」。
-3. **浏览与恢复**：侧栏「回收站」入口进面板，顶部切换「回收站 | 归档 | 维护」；左列按项目分组，右侧预览正文，行右的「恢复」把会话送回原项目。
-4. **彻底删除**：单条或「清空回收站…」都带二次确认，确认后才释放空间。
-5. **维护与设置**：在「维护」里按条件移入、清理孤儿、编辑可调项或配置 [Agent 权限](#agent-权限)。
+1. Move one session: session row menu -> "Move to trash". The session's group (including sub-sessions) moves to trash together. A 6-second "Undo" toast appears at the top; click it to restore.
+2. Batch move: row menu -> "Multi-select", with the currently selectable rows checked by default. Check the list in the floating bar, then click "Move to trash".
+3. Browse and restore: open the sidebar Trash entry and switch between "Trash | Archive | Maintenance" at the top. The left column groups sessions by project, the right previews the body, and "Restore" on a row sends the session back to its original project.
+4. Permanent delete: single items and "Empty trash..." both require a second confirmation before space is released.
+5. Maintenance and settings: use Maintenance to move by condition, clean orphans, edit configurable items, or configure [Agent permissions](#agent-permissions).
 
-## 功能
+## Features
 
-### 移入回收站与撤销
+### Move to trash and undo
 
-- **立即移入**：使用行菜单或拖到侧栏「回收站」入口，不弹确认框。移入当前会话会关闭对话，撤销后重新打开。
-- **整组移入**：包括全部子会话，保留 fork 分支。运行中的会话菜单项置灰，拖放时抖动拒收。任一成员在运行，整组都留在原位。
+- Immediate move: use the row menu or drag a session to the sidebar Trash entry; no confirmation dialog. Moving the current session closes the conversation, and undo reopens it.
+- Whole-group move: includes all sub-sessions and preserves fork branches. Running sessions have a greyed-out menu item, and drag-and-drop shakes and rejects them. If any member is running, the whole group stays in place.
 
-### 批量与写入进度
+### Batch actions and write progress
 
-![会话行的「⋯」菜单](docs/screenshots/screenshot-02.png)
+![Session row menu](docs/screenshots/screenshot-02.png)
 
-_会话行的「⋯」菜单：宿主原有动作之后，本插件加了「多选」与红色的「移入回收站」两行。_
+_The session row menu: after the host's own actions, this plugin adds "Multi-select" and a red "Move to trash" row._
 
-![多选批量模式](docs/screenshots/screenshot-03.png)
+![Multi-select batch mode](docs/screenshots/screenshot-03.png)
 
-_多选批量模式：浮条汇总已选与子会话数，已选清单按屏幕顺序展开。_
+_Multi-select batch mode: the floating bar totals selected items and sub-sessions, and the selected list expands in screen order._
 
-- **宿主列表批量**：点「移入回收站」或拖一条已勾选会话到侧栏回收站，立即移入整批，6 秒内可撤销。`Shift`+点击按起点状态勾选或取消整段。
-- **展开阅读**：宽屏下，页签左侧按钮可收起或展开会话列表。在宿主「设置 → 通用设置 → 交互与快捷键」为「回收站 · 聚焦检索框」设键后，按下展开列表并聚焦检索框（默认未绑定）。多选时列表保持展开。
-- **面板内批量**：行内「预览」只换详情不改勾选；全选仅影响可见行，批量动作含隐藏勾选，可在底栏取消。
-- **多选快捷键**：`Esc` 退出（窄屏预览回清单）、`Ctrl/⌘+A` 全选、`Delete` 或 `Backspace` 移入回收站（回收站内彻底删除）。另有 `Ctrl/⌘+Enter` 恢复 / 解除归档、`X` 进入并勾当前行、`Shift+↑↓` 范围勾选。
-- **失败不连坐**：宿主列表批量失败时勾选收缩到失败项，再点只重试失败名单；面板逐条失败落在对应行。
-- **看得见的写入进度**：批量恢复与彻底删除、清空回收站及维护档按条件移入在飞时，确认框显示服务端处理的条目数、当前步骤与已用时间；单条恢复无确认框、撤销横幅恢复也显示进度；排在其它写入后只显示排队中，不冒用别的进度。
+- Host-list batch: click "Move to trash" or drag one checked session to the sidebar Trash entry to move the whole batch immediately; undo is available for 6 seconds. `Shift`+click checks or unchecks a range based on the starting state.
+- Expand to read: on wide screens, the button left of the tabs collapses or expands the session list. Bind a key to "Trash - focus search box" under the host's Settings -> General -> Interaction and shortcuts; pressing it expands the list and focuses the search box (unbound by default). The list stays expanded during multi-select.
+- In-panel batch: "Preview" only changes the details and doesn't change the selection; Select all affects visible rows only, while batch actions include hidden selections that you can cancel in the bottom bar.
+- Multi-select shortcuts: `Esc` exits (narrow-screen preview returns to the list), `Ctrl/Cmd+A` selects all, `Delete` or `Backspace` moves to trash (permanent delete inside trash). `Ctrl/Cmd+Enter` restores or unarchives, `X` enters and checks the current row, and `Shift+Up/Down` checks a range.
+- Failures stay isolated: when a host-list batch fails, the selection shrinks to the failed items, and clicking again retries only those. In-panel failures land on their own rows.
+- Visible write progress: while batch restore and permanent delete, emptying trash, or maintenance condition moves are in flight, the confirmation shows how many items the server is processing, the current step, and elapsed time. Single-item restore has no confirmation dialog; undo-banner restore also shows progress. Writes queued behind others show only "queued" and don't reuse another operation's progress.
 
-### 面板、检索与详情
+### Panel, search, and details
 
-- **两栏面板**：左侧浅色货架清单右侧详情、按项目分组、分栏可拖（窄屏下钻）；清单列宽随面板流式取值（272–340px）；货架顶部是搜索框与排序菜单 / 折叠 / 多选工具行，底部是移入合计与清空入口。
-- **归档档**：与回收站平级，已归档会话可只读预览、一步解除归档或移入回收站；归档清单走宿主投影缓存的单趟读数（服务端不分页），按组渐进渲染。归档会话移入回收站后撤销，回到的是「归档」。
-- **Search by title, session id, and body**: both views share one search box (`Esc` clears; multi-select mode keeps the search box and query, hits collapse into a selectable list), finding sessions by title, session id, and user / assistant body text; title and session id hits return all at once, body hits append as the scan continues paging, selecting previews and can directly restore / unarchive / permanently delete. No index is built; logs are scanned on demand; unreadable or oversized sessions are listed separately as "not searched" -- not "none".
-- **看得见正文再决定**：详情完整还原对话（提问、助手文字与思考、工具调用与结果、注入上下文、系统消息与压缩标记），长会话可「加载更早」分页；标题与元信息固定在顶部不随正文滚，标题下只留项目、模型、「会话信息」和「子会话」入口，视图档位与提问目录开关固定在右上角；完整属性表与计量收进右缘弹层，项目、模型、会话 id、回收站目录可一键复制；正文有「简洁 / 标准 / 详细 / 完全展开」四档，默认「标准」把连续步骤收成一行「工作步骤」，点开列出摘要、可逐条看原文。每轮提问带编号，步骤和回复与提问文字对齐，悬停可看完整日期。窄屏下步骤摘要另起一行，回复收起缩进。用户 / 助手消息、围栏代码块与工具参数 / 结果均可一键复制（截断块标明截断）；右缘提问目录按时间轴列出每句提问、点一下跳到那句（宽面板常驻，窄面板用右上角开关打开抽屉）；点「子会话」在右侧查看列表，关闭或返回时保留父会话阅读位置；图片可放大、文件可下载。
-- **恢复与彻底删除**：「恢复」送回原项目（原工作区不在了归入「未分组」）；「彻底删除」或「清空回收站…」永久释放空间，两者共用二次确认。
-- **问题反馈入口**：面板头右上角的「问题反馈」在新标签页打开本插件的 GitHub 新建 issue 页。
+- Two-column panel: a light shelf list on the left, details on the right, grouped by project, with a draggable divider (drill-down on narrow screens). The list column width flows with the panel (272-340px). The shelf top holds the search box and sort / collapse / multi-select toolbar; the bottom holds the move total and the empty-trash entry.
+- Archive tab: parallel to Trash. Archived sessions can be previewed read-only, unarchived in one step, or moved to trash. The archive list uses a single read from the host projection cache (server doesn't paginate) and renders progressively by group. If you move an archived session to trash and undo, it returns to Archive.
+- Search by title, session id, and body: both views share one search box (`Esc` clears; multi-select mode keeps the search box and query, and hits collapse into a selectable list). It finds sessions by title, session id, and user / assistant body text. Title and session id hits return all at once; body hits append as the scan keeps paging. Selecting a hit previews it, and you can restore, unarchive, or permanently delete it directly. No index is built; logs are scanned on demand. Unreadable or oversized sessions are listed separately as "not searched", not "none".
+- Read the body before deciding: details reconstruct the full conversation (questions, assistant text and thinking, tool calls and results, injected context, system messages, and compaction markers). Long sessions can page with "Load earlier". Title and metadata stay fixed at the top while the body scrolls; under the title only project, model, "Session info", and "Sub-sessions" entries remain. The view level and question index switches stay fixed at the top right. The full properties table and counts sit in a right-edge popover; project, model, session id, and trash directory can be copied with one click. The body has four levels: "Compact / Standard / Detailed / Fully expanded". The default Standard folds consecutive steps into one "Work steps" row; click to list summaries and read the original text item by item. Each round's question is numbered, and steps and replies align with the question text; hover shows the full date. On narrow screens, the step summary starts on a new line and replies collapse their indent. User / assistant messages, fenced code blocks, and tool arguments / results can all be copied with one click (truncated blocks say they're truncated). The right-edge question index lists each question in timeline order; click one to jump to it (always present on wide panels; open the drawer with the top-right switch on narrow panels). Click "Sub-sessions" to view the list on the right; closing or going back keeps the parent session's reading position. Images zoom, and files download.
+- Restore and permanent delete: "Restore" sends the session back to its original project (if the original workspace is gone, it goes to "Ungrouped"). "Permanent delete" and "Empty trash..." release space permanently, and both share the second confirmation.
+- Feedback entry: "Feedback" at the top right of the panel header opens this plugin's new GitHub issue page in a new tab.
 
-![详情：右缘提问目录、每条消息与代码块的复制](docs/screenshots/screenshot-06.png)
+![Details: right-edge question index and per-message / code-block copy](docs/screenshots/screenshot-06.png)
 
-_详情支持提问目录和逐段复制。_
+_Details support the question index and copying pieces one at a time._
 
-### 手动维护与可调项
+### Manual maintenance and configurable items
 
-![维护档](docs/screenshots/screenshot-04.png)
+![Maintenance tab](docs/screenshots/screenshot-04.png)
 
-_维护档包含批量操作、检查与清理、设置。_
+_Maintenance has batch actions, checks and cleanup, and settings._
 
-![可调项](docs/screenshots/screenshot-05.png)
+![Configurable items](docs/screenshots/screenshot-05.png)
 
-_可调项支持直接编辑并保存。_
+_Configurable items can be edited and saved directly._
 
-- **全手动**：进「维护」档不发请求，检查只读、不自动扫描；进设置子页才订阅配置。
-- **按条件移入回收站**：按 ID 前缀、标题或来源筛选，确认时计入子会话。若新增成员或工作区归属，系统会跳过该组，请重新预览。
-- **孤儿会话 / 孤儿附件与请求图片缓存 / 投影缓存**：分别按项目分组、内联预览后清理；投影缓存在有冷日志回写面的宿主上另有按游标补暖（`0.3.0` 起没有这一面，入口不显示）。
+- Fully manual: opening Maintenance sends no requests; checks are read-only and don't scan automatically. The settings subpage subscribes to config only when you open it.
+- Move to trash by condition: filter by ID prefix, title, or source, and include sub-sessions on confirmation. If members or workspace ownership change, the system skips that group; preview again.
+- Orphan sessions / orphan attachments and request image cache / projection cache: group by project, preview inline, then clean. On hosts with a cold-log write-back surface, the projection cache also has cursor-based warm-up (`0.3.0` onward has no such surface, so the entry is hidden).
 
-### Agent 权限
+### Agent permissions
 
-「维护 → Agent 权限」默认关闭。关总开关保留选择，「全部关闭」逐项禁止。无工具服务时仅界面可用。
+Maintenance -> Agent permissions is off by default. Turning off the master switch keeps your choices; "Disable all" disables each item. Without the tools service, only the UI is available.
 
-从 0.21.0 升级沿用授权，请复核范围并改用下表新名称。权限覆盖当前 profile 全部工作区及未归属会话，`dsd_list` 向模型返回项目目录标识和工作区 ID。
+Upgrades from 0.21.0 keep the old authorization; review the scope and switch to the new names in the table below. Permissions cover all workspaces in the current profile plus unassigned sessions. `dsd_list` returns project directory identifiers and workspace IDs to the model.
 
-| 完整工具名 | 用途 | 参数 |
-| --- | --- | --- |
-| `dsd_list` | 查看回收站 | 可选 `limit`（默认 25，最多 100）、`cursor` |
-| `dsd_preview` | 预览移入范围（仅活会话） | 会话 ID |
-| `dsd_move` | 移入回收站 | 会话 ID |
-| `dsd_restore` | 恢复 | 回收站条目 ID |
-| `dsd_purge` | 会话确认或直达回收站核对 | 回收站条目 ID |
+| Full tool name | Purpose | Arguments |
+|---|---|---|
+| `dsd_list` | View trash | Optional `limit` (default 25, max 100), `cursor` |
+| `dsd_preview` | Preview move scope (live sessions only) | Session ID |
+| `dsd_move` | Move to trash | Session ID |
+| `dsd_restore` | Restore | Trash entry ID |
+| `dsd_purge` | Confirm in session or verify directly in trash | Trash entry ID |
 
-`dsd_list` 无参取首页，用 `nextCursor` 续查至 `null`；其余传 `ids`（1–100 个），逐项看 `ok`。预览缺失回 `sessiondelete/not-found`，成功项附项目、工作区、时间、大小、`isSeeded`、`archived`、`live` 及记录在 `parentSession` 的独立分支 `independentBranches`（无正文，不改 fork / rewind 生命周期）。写操作保护调用会话，清空与维护须手动执行。
+`dsd_list` with no arguments gets the first page; use `nextCursor` to keep reading until `null`. The others take `ids` (1-100) and report `ok` per item. A missing preview returns `sessiondelete/not-found`. Successful items include project, workspace, time, size, `isSeeded`, `archived`, `live`, and `independentBranches` recorded on `parentSession` (no body; doesn't change fork / rewind lifecycle). Write operations protect the calling session; emptying and maintenance must be done manually.
 
-前四项有禁止、询问、允许；彻底删除提供三档：
+The first four have deny, ask, and allow. Permanent delete has three modes:
 
-- **禁止**（`deny`，默认）不注册工具。
-- **在会话中确认（推荐）**（`confirm`）小批量在问题卡确认后删除，不受 `never` 影响；超限/关闭/超时/无界面不删除，回执提供一键「在回收站核对」，拒绝则不删不发码。
-- **仅在回收站核对**（`manual`）永不直接删除；回执提供一键直达回收站核对（附备用码），回退旧版前改为禁止。
+- Deny (`deny`, default): don't register the tool.
+- Confirm in session (recommended) (`confirm`): small batches delete after confirmation on the question card and aren't affected by `never`. Over limit, closed, timed out, or without UI means no delete; the receipt offers a one-click "Check in trash", and refusal means no delete and no code.
+- Verify only in trash (`manual`): never deletes directly; the receipt offers a one-click jump to trash verification (with a backup code). Switch to deny before rolling back to an older version.
 
-旧 `agent.purge: ask` 读回为会话确认。
+The old `agent.purge: ask` reads back as in-session confirmation.
 
-`manual-required` 回执含 `reason`、有效期与 `selectionCode`，有 `layout` 时可点「在回收站核对」直达（整批有效且无他选直入「仅看已选」，否则落导入框确认）。点「显示全部」可增选，确认后才删除。码限 30 分钟、留 20 份，切权限或重启失效。
+`manual-required` receipts include `reason`, expiry, and `selectionCode`. With `layout`, click "Check in trash" to jump directly (if the whole batch is valid and nothing else is selected, it goes straight to "Selected only"; otherwise it falls into the import box for confirmation). Click "Show all" to add selections; deletion happens only after confirmation. Codes last 30 minutes, keep 20 copies, and expire when permissions change or the host restarts.
 
-### 彻底删除与多语言
+### Permanent delete and languages
 
-- **彻底删除确认**会显示单条释放量、批量条数或清空警告。
-- **多语言与容错**：界面与错误提示跟随宿主语言（与宿主内置八种一致，其他语言回退英文），服务不可用时回退内置中文；通道探测不过时不注册任何入口。
+- Permanent-delete confirmation shows the space released for one item, the batch count, or the empty-trash warning.
+- Languages and fallback: UI and error messages follow the host language (matching the host's eight built-in languages; others fall back to English). If the service is unavailable, they fall back to built-in Chinese. If the channel probe doesn't pass, no entries are registered.
 
-## 兼容性
+## Compatibility
 
-事实源：`package.json` 的 `engines.dsh` 与 `xrn1997.dshReleases`；本节是它们的投影。
+Source of truth: `engines.dsh` and `xrn1997.dshReleases` in `package.json`. This section mirrors them.
 
-- **支持范围**：窗口是 **`>=0.2.2-rc.2 <0.5.0-0`**（预发布版本参与匹配）；请先升级 DSH 再更新插件。`0.2.1-alpha.4` 之前的安装器不检查 `engines.dsh`，即使安装成功也不受支持。
-- **桌面实测**覆盖 DSH `0.2.2-rc.2` / `rc.3` / `rc.5`。
-- **隔离 home 的 Web 实测**覆盖 `0.2.2-rc.2`、`0.2.3-alpha.4`、`0.3.0-rc.1` / `rc.2` / `rc.3` / `rc.4` / `rc.5`、`0.4.0-alpha.1`。该版验了可调项、Agent 权限与工具热切换；后三代验了路由鉴权、移入、撤销提示、恢复、彻底删除和维护检查。`0.3.0-rc.4` 还验了 Agent 工具注册、权限冲突、分页、一次性审批和撤销授权；`0.3.0-rc.5` / `0.4.0-alpha.1` 另验页面加载、入口挂载、归档解除、维护读检与调项 / 权限读取；后者还验权限保存、工作区环境迁移、项目排序与移入 / 恢复 / 彻底删除。
+- Supported range: `>=0.2.2-rc.2 <0.5.0-0` (prereleases participate in matching). Upgrade DSH first, then update the plugin. Installers before `0.2.1-alpha.4` don't check `engines.dsh`, so a successful install isn't supported.
+- Desktop testing covers DSH `0.2.2-rc.2` / `rc.3` / `rc.5`.
+- Isolated-home Web testing covers `0.2.2-rc.2`, `0.2.3-alpha.4`, `0.3.0-rc.1` / `rc.2` / `rc.3` / `rc.4` / `rc.5`, and `0.4.0-alpha.1`. That release checked configurable items, Agent permissions, and tool hot-switching; the last three generations checked route auth, move, undo toast, restore, permanent delete, and maintenance checks. `0.3.0-rc.4` also checked Agent tool registration, permission conflicts, pagination, one-time approval, and undo authorization; `0.3.0-rc.5` / `0.4.0-alpha.1` also checked page loading, entry mounting, unarchive, maintenance read checks, and config / permission reads. The latter also checked permission saving, workspace environment migration, project ordering, and move / restore / permanent delete.
 
-**窗口内的行为差异**（按宿主版本，不是按插件版本）：
+Behavior differences inside the window (by host version, not plugin version):
 
-| 宿主版本 | 差异 |
-| --- | --- |
-| `0.3.0 起（含预发布）` | 宿主删除了缓存服务的冷日志回写面；维护档不显示「补暖投影缓存」入口（其余标题 / 子代理名 / 归档快路径照常） |
+| Host version | Difference |
+|---|---|
+| `0.3.0 onward (including prereleases)` | The host removed the cache service's cold-log write-back surface; Maintenance doesn't show the "Warm projection cache" entry (other title / sub-agent name / archive fast paths work as usual). |
 
-## 数据存储与安全
+## Data storage and security
 
-事实源：`ARCHITECTURE.md`「不变量」与 `src/server/services/trash/`；本节是用户投影。
+Source of truth: `ARCHITECTURE.md` invariants and `src/server/services/trash/`. This section is the user-facing view.
 
-| 项目 | 规则 |
-| :--- | :--- |
-| **本地回收站** | `$DSH_HOME/session-trash/`（默认 `~/.dsh/session-trash/`），与会话目录同卷；搬进搬出是整目录重命名，原子。 |
-| **回收站清单** | 本插件自己的存储域（介质在 `$DSH_HOME/storages/`）；会话文件自带 `id` 与 `cwd`，清单丢了也不影响识别与恢复，读取前自动与回收站目录对账。 |
-| **保留期限** | 永不自动过期，无天数或容量上限；释放空间是显式动作。 |
-| **附件** | 移入不动附件。彻底删除清理 `.dsh` 内会话独占的图片与普通文件副本（含文件名别名），保留共享副本和源文件。删掉独占图片会清空共用请求图片缓存。升级后请强制刷新，旧页面只清图片副本。 |
-| **投影缓存** | 宿主缓存只写不删：永久删除顺手带走被删会话自己的记录；存量孤儿与补暖由面板「维护」档手动操作（派生数据，可重建）。 |
-| **网络** | 插件本地处理。授权 Agent 后，宿主可能将标题、标识与操作结果发送给模型。 |
+| Item | Rule |
+|---|---|
+| Local trash | `$DSH_HOME/session-trash/` (default `~/.dsh/session-trash/`), on the same volume as sessions. Moving in and out renames the whole directory atomically. |
+| Trash list | This plugin's own storage domain (media under `$DSH_HOME/storages/`). Session files carry `id` and `cwd`, so losing the list doesn't affect identification or restore; the plugin reconciles with the trash directory before reading. |
+| Retention | Never expires automatically; no day or size limit. Releasing space is an explicit action. |
+| Attachments | Moving doesn't touch attachments. Permanent delete cleans session-exclusive image and plain-file copies inside `.dsh` (including filename aliases), keeping shared copies and source files. Deleting exclusive images clears the shared request image cache. Hard-refresh after upgrading; old pages only clear image copies. |
+| Projection cache | The host cache only writes and doesn't delete: permanent delete also removes the deleted session's own records. Existing orphans and warm-up are manual actions in the panel's Maintenance tab (derived data, rebuildable). |
+| Network | The plugin works locally. After Agent authorization, the host may send titles, identifiers, and operation results to the model. |
 
-## 可调项
+## Configurable items
 
-「维护 → 可调项」与「Agent 权限」只在保存时写入。「恢复继承」先预览，离开子页丢弃草稿。外部更新时可放弃修改，数值可显式覆盖保存，权限需逐项重选。宿主没有 `configForms` 时，编辑当前 profile 的 `cordis.patch.yml` 后重启。事实源：`src/server/config.ts`；下表是默认值的投影。
+Maintenance -> Configurable items and Agent permissions write only on save. "Restore inherited" previews first; leaving the subpage discards the draft. When externally updated, you can discard changes; numeric values can be saved with an explicit override, and permissions need to be reselected item by item. If the host has no `configForms`, edit the current profile's `cordis.patch.yml` and restart. Source of truth: `src/server/config.ts`; the table below mirrors the defaults.
 
-| 键 | 默认值 | 作用 |
-| --- | --- | --- |
-| `orphanPreviewLimit` | `200` | 「孤儿附件」预览清单的条数（数量与字节仍按全量报告） |
-| `maxAttachmentBytes` | `20971520`（20 MiB） | 附件单次响应的字节上限 |
-| `maxJsonRefBytes` | `10485760`（10 MiB） | 无会话语料接口时单个 JSON 引用源的字节上限 |
+| Key | Default | Effect |
+|---|---|---|
+| `orphanPreviewLimit` | `200` | Number of entries in the "orphan attachments" preview list (counts and bytes still report the full total) |
+| `maxAttachmentBytes` | `20971520` (20 MiB) | Byte limit for a single attachment response |
+| `maxJsonRefBytes` | `10485760` (10 MiB) | Byte limit for one JSON reference source when no session corpus interface exists |
 
-激活时，数字项的 `null` 取默认值，非整数或越界会导致插件激活失败。未知键会被忽略并记入宿主日志。
+On activation, `null` for numeric items takes the default; a non-integer or out-of-range value makes plugin activation fail. Unknown keys are ignored and logged by the host.
 
-## 常见问题
+## FAQ
 
-**装完侧栏没有「回收站」，会话菜单里也没有「移入回收站」？**
-First confirm the host has recomposed (HMR); otherwise restart the host. If it is still absent, the data-channel probe did not pass -- the hidden entry expresses "unavailable" and does not affect host stability.
+**No Trash in the sidebar or "Move to trash" in the session menu after installing?**
+First confirm the host has recomposed (HMR); otherwise restart the host. If it's still absent, the data-channel probe didn't pass. The hidden entry expresses "unavailable" and doesn't affect host stability.
 
-**移入回收站后侧栏那一行没有立刻消失？**
-插件只在确认宿主列表已真正移除后才移除行；短暂残留刷新页面即可。
+**The sidebar row doesn't disappear right away after moving to trash?**
+The plugin removes the row only after confirming the host list actually removed it. A brief leftover clears after refreshing the page.
 
-**正在运行的会话为什么不能移入回收站？**
-本行菜单项置灰；看不见的子会话在跑时由服务端整组拒绝并回原文。插件不替你终止任务，先停止再移入回收站。
+**Why can't a running session move to trash?**
+Its row menu item is greyed out. If an invisible sub-session is running, the server rejects the whole group and returns the original text. The plugin doesn't stop the task for you; stop it first, then move to trash.
 
-**批量移入回收站 / 恢复只成功了一部分？**
-逐条交回结果、失败不连坐，失败的留在原位并显示原文；重试与勾选规则同上。
+**Batch move / restore only partly succeeded?**
+Results are returned per item and failures stay isolated. Failed items stay in place and show the original text. Retry and selection rules are above.
 
-**把工作区删了，回收站里的会话还能恢复吗？**
-能。恢复照常回盘，归入「未分组」。
+**Can a session in trash still be restored after deleting its workspace?**
+Yes. Restore still puts it back on disk, under "Ungrouped".
 
-**点文件下载失败，哪里看原因？**
-保存前校验服务端响应，失败原文显示在附件行，不会把错误页存成文件。
+**File download failed; where do I see why?**
+The server response is checked before saving; the original failure text appears on the attachment row, so an error page isn't saved as a file.
 
-**把会话目录手工搬回 `sessions/` 了，为什么列表里没有？**
-手工搬回不是恢复，下一次读清单会把那一行对账掉；请在面板里点「恢复」。
+**I manually moved the session directory back to `sessions/`; why isn't it in the list?**
+Moving it back by hand isn't a restore. The next list read reconciles that row away; click "Restore" in the panel instead.
 
-**在局域网 IP 或自定义域名下访问 Web 端，入口不出现或提示校验异常？**
-身份校验由宿主处理。将访问域名或 IP 写进宿主 `client-connection` 的 `trustedHosts`，反向代理保留原始 `Host`，绑定地址用具体 IP。非同源附件请求会被拒绝，宿主可先返回纯文本 403，进入插件同源检查时返回 403 失败信封。
+**Using the Web UI through a LAN IP or custom domain: the entry doesn't appear or says validation failed?**
+Identity checks are handled by the host. Add the domain or IP to the host's `client-connection` `trustedHosts`, keep the original `Host` in the reverse proxy, and bind to a specific IP. Cross-origin attachment requests are rejected; the host can first return plain-text 403, and once the plugin's same-origin check runs it returns a 403 failure envelope.
 
-## 文档
+## Docs
 
-- [AGENTS.md](AGENTS.md)：开发、门、真机验证与发版
-- [ARCHITECTURE.md](ARCHITECTURE.md)：结构、依赖方向与不变量
-- [CHANGELOG.md](CHANGELOG.md)：已发布变化与升级注意
-- [docs/adr/README.md](docs/adr/README.md)：决策记录与取舍
+- [AGENTS.md](AGENTS.md): development, gates, live verification, and releases
+- [ARCHITECTURE.md](ARCHITECTURE.md): structure, dependency direction, and invariants
+- [CHANGELOG.md](CHANGELOG.md): released changes and upgrade notes
+- [docs/adr/README.md](docs/adr/README.md): decision records and tradeoffs
 
-## 贡献与许可
+## Contributing and license
 
-欢迎提 Issue（外部 PR 不作功能请求）；先读 [AGENTS.md](AGENTS.md)。
+Issues are welcome (external PRs aren't treated as feature requests); read [AGENTS.md](AGENTS.md) first.
 
-- 主体代码基于 [Apache-2.0](LICENSE) 协议开源。
-- 部分 UI 与 Markdown 渲染控件派生自 DeepSeek Harness（MIT 协议），内联第三方依赖许可声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- Main code is open source under [Apache-2.0](LICENSE).
+- Some UI and Markdown rendering controls are derived from DeepSeek Harness (MIT license); inline third-party license notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

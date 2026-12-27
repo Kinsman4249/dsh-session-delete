@@ -1,7 +1,7 @@
 /** 只用于类型面：`@deepseek-ai/cordis` 留在 devDependencies，不是 peer、也不在运行期加载。 */
 import type { Context } from '@deepseek-ai/cordis';
 import { Config } from './config.js';
-export declare const name = "@xrn1997/dsh-session-delete";
+export declare const name = "@Kinsman4249/dsh-session-delete";
 /** 可调项的 Config（native Schemastery）；为什么改回宿主 schema 库见 ADR-0110，未知键策略见 ADR-0111。 */
 export { Config };
 /**

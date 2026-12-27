@@ -1,7 +1,7 @@
 {
-  "name": "@xrn1997/dsh-session-delete",
+  "name": "@Kinsman4249/dsh-session-delete",
   "version": "0.24.3",
-  "description": "在 DeepSeek Harness 里清理会话：可恢复的移入回收站，无恢复路径的彻底删除需二次确认",
+  "description": "Clean up sessions in DeepSeek Harness: move them to a recoverable trash, and require confirmation for permanent deletion with no restore path.",
   "type": "module",
   "packageManager": "pnpm@11.25.0",
   "main": "lib/index.js",
@@ -16,7 +16,8 @@
       "default": "./lib/client.js"
     },
     "./locale/*.json": "./locale/*.json",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg"
   },
   "icon": "./icon.svg",
   "files": [
@@ -138,11 +139,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xrn1997/dsh-session-delete.git"
+    "url": "git+https://github.com/Kinsman4249/dsh-session-delete.git"
   },
-  "homepage": "https://github.com/xrn1997/dsh-session-delete#readme",
+  "homepage": "https://github.com/Kinsman4249/dsh-session-delete#readme",
   "bugs": {
-    "url": "https://github.com/xrn1997/dsh-session-delete/issues"
+    "url": "https://github.com/Kinsman4249/dsh-session-delete/issues"
   },
   "keywords": [
     "dsh",

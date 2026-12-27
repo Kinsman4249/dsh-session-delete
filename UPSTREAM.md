@@ -1,6 +1,6 @@
 # Upstream
 
-- Package: `@xrn1997/dsh-session-delete`
+- Package: `@xrn1997/dsh-session-delete` (upstream); local package: `@Kinsman4249/dsh-session-delete`
 - Pinned version: `0.24.3` (current `main`/`macos-desktop`; legacy `linux-0.3` 0.22.0)
 - Upstream source: https://github.com/xrn1997/dsh-session-delete
 - Baseline tag: `upstream/0.24.3`

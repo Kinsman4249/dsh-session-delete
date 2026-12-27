@@ -1,4 +1,4 @@
-export declare const name = "@xrn1997/dsh-session-delete/client";
+export declare const name = "@Kinsman4249/dsh-session-delete/client";
 /** 只列**宿主公开面保证存在**的成员（`slots` 是冻结平台模块表里的静态键）。取数通道、`locale`、
  *  `contextMenus` 都不在这里：它们走 `ctx.get` 可选读，写进 `inject` 等于这一代缺它就不激活
  *  ⇒ 宿主进程死。contextMenus 迟到时用 ctx.inject 等待。 */
