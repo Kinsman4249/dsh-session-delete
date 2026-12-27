@@ -52,7 +52,7 @@
 | `hast-util-to-jsx-runtime` | 2.3.6 | MIT | Titus Wormer |
 | `hast-util-whitespace` | 3.0.0 | MIT | Titus Wormer |
 | `html-url-attributes` | 3.0.1 | MIT | Titus Wormer |
-| `inline-style-parser` | 0.2.7 | MIT | — |
+| `inline-style-parser` | 0.2.7 | MIT | - |
 | `is-alphabetical` | 2.0.1 | MIT | Titus Wormer |
 | `is-alphanumerical` | 2.0.1 | MIT | Titus Wormer |
 | `is-decimal` | 2.0.1 | MIT | Titus Wormer |
@@ -104,7 +104,7 @@
 | `micromark-util-subtokenize` | 2.1.0 | MIT | Titus Wormer |
 | `micromark-util-symbol` | 2.0.1 | MIT | Titus Wormer |
 | `micromark-util-types` | 2.0.3 | MIT | Titus Wormer |
-| `ms` | 2.1.3 | MIT | — |
+| `ms` | 2.1.3 | MIT | - |
 | `parse-entities` | 4.0.2 | MIT | Titus Wormer |
 | `property-information` | 7.2.0 | MIT | Titus Wormer |
 | `react-markdown` | 10.1.0 | MIT | Espen Hovlandsdal |

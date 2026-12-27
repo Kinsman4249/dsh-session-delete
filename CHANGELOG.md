@@ -4,6 +4,8 @@ All notable changes to this repository are documented in this file.
 
 ## [Unreleased]
 
+## [0.24.4] - 2026-12-27
+
 ### Changed
 
 - Refreshed to upstream 0.24.3 and migrated workspace directory reads through
