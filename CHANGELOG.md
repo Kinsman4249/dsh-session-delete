@@ -4,6 +4,8 @@ All notable changes to this repository are documented in this file.
 
 ## [Unreleased]
 
+## [0.26.5] - 2026-12-27
+
 ## [0.26.4] - 2026-12-27
 
 ### Changed

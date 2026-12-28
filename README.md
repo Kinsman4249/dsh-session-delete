@@ -27,7 +27,7 @@ Tested DeepSeek Harness versions and the release/branch to use for each:
 
 | DSH version | Release/branch to use | Verification notes |
 |---|---|---|
-| `0.4.0-rc.1` | `main`, release `v0.26.1` (package `0.24.3`) | macOS desktop: syntax checks pass; live `/list` route returns 200; workspace environment migration verified |
+| `0.4.0-rc.1` | `main`, release `v0.26.5` (package `0.24.3`) | macOS desktop: syntax checks pass; live `/list` route returns 200; workspace environment migration verified |
 | `0.3.0-rc.5` | `linux-0.3` branch, package `0.22.0` (for DSH 0.3 line) | Linux web: live `/ping` and `/list` routes verified |
 
 ![Trash panel](docs/screenshots/screenshot-01.png)
