@@ -3,7 +3,7 @@
 [![CI](https://github.com/Kinsman4249/dsh-session-delete/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Kinsman4249/dsh-session-delete/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/@Kinsman4249/dsh-session-delete.svg)](https://www.npmjs.com/package/@Kinsman4249/dsh-session-delete)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Tested with DSH 0.2.2-rc.2 to 0.4.0-alpha.1](https://img.shields.io/badge/DSH-0.2.2--rc.2%20to%200.4.0--alpha.1-brightgreen)](#compatibility)
+[![Personally tested with DSH 0.4.0-rc.1 and Linux web 0.3.0-rc.5](https://img.shields.io/badge/DSH-0.4.0--rc.1%20and%200.3.0--rc.5-brightgreen)](#compatibility)
 
 Session Delete adds the missing delete action to DeepSeek Harness (DSH). Stock DSH only archives sessions. This plugin moves them to a local trash where you can restore them any time. Permanent deletion is a separate, explicit action, and the trash never expires on its own.
 
@@ -27,10 +27,8 @@ Tested DeepSeek Harness versions and the release/branch to use for each:
 
 | DSH version | Release/branch to use | Verification notes |
 |---|---|---|
-| `0.4.0-rc.1` | `main`, release `v0.26.1` (package `0.24.3`) | Live `/list` route returns 200; workspace environment migration verified |
-| `0.3.0-rc.4` / `rc.5` | `linux-0.3` branch, package `0.22.0` | Legacy Linux web pin for DSH 0.3 |
-| `0.2.2-rc.2`, `0.2.2-rc.3`, `0.2.2-rc.5` | `main`, release `v0.26.1` (package `0.24.3`) | Desktop testing in Compatibility section |
-| `0.2.2-rc.2`, `0.2.3-alpha.4`, `0.3.0-rc.1` through `0.3.0-rc.3`, `0.4.0-alpha.1` | `main`, release `v0.26.1` (package `0.24.3`) | Isolated-home Web testing in Compatibility section |
+| `0.4.0-rc.1` | `main`, release `v0.26.1` (package `0.24.3`) | macOS desktop: syntax checks pass; live `/list` route returns 200; workspace environment migration verified |
+| `0.3.0-rc.5` | `linux-0.3` branch, package `0.22.0` (for DSH 0.3 line) | Linux web: live `/ping` and `/list` routes verified |
 
 ![Trash panel](docs/screenshots/screenshot-01.png)
 
@@ -173,9 +171,8 @@ The old `agent.purge: ask` reads back as in-session confirmation.
 
 Source of truth: `engines.dsh` and `xrn1997.dshReleases` in `package.json`. This section mirrors them.
 
-- Supported range: `>=0.2.2-rc.2 <0.5.0-0` (prereleases participate in matching). Upgrade DSH first, then update the plugin. Installers before `0.2.1-alpha.4` don't check `engines.dsh`, so a successful install isn't supported.
-- Desktop testing covers DSH `0.2.2-rc.2` / `rc.3` / `rc.5`.
-- Isolated-home Web testing covers `0.2.2-rc.2`, `0.2.3-alpha.4`, `0.3.0-rc.1` / `rc.2` / `rc.3` / `rc.4` / `rc.5`, and `0.4.0-alpha.1`. That release checked configurable items, Agent permissions, and tool hot-switching; the last three generations checked route auth, move, undo toast, restore, permanent delete, and maintenance checks. `0.3.0-rc.4` also checked Agent tool registration, permission conflicts, pagination, one-time approval, and undo authorization; `0.3.0-rc.5` / `0.4.0-alpha.1` also checked page loading, entry mounting, unarchive, maintenance read checks, and config / permission reads. The latter also checked permission saving, workspace environment migration, project ordering, and move / restore / permanent delete.
+- Declared range: `>=0.2.2-rc.2 <0.5.0-0` (prereleases participate in matching). Upgrade DSH first, then update the plugin. Installers before `0.2.1-alpha.4` don't check `engines.dsh`, so a successful install isn't supported.
+- Personal testing on this fork: DSH `0.4.0-rc.1` macOS desktop (syntax checks pass, live `/list` route returns 200, workspace environment migration verified) and DSH `0.3.0-rc.5` Linux web (live `/ping` and `/list` routes verified). Other versions in the declared range were not personally tested here.
 
 Behavior differences inside the window (by host version, not plugin version):
 
