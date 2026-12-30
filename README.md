@@ -3,7 +3,7 @@
 [![CI](https://github.com/Kinsman4249/dsh-session-delete/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Kinsman4249/dsh-session-delete/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/@Kinsman4249/dsh-session-delete.svg)](https://www.npmjs.com/package/@Kinsman4249/dsh-session-delete)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Personally tested with DSH 0.4.0-rc.1 and Linux web 0.3.0-rc.5](https://img.shields.io/badge/DSH-0.4.0--rc.1%20and%200.3.0--rc.5-brightgreen)](#compatibility)
+[![Personally tested with DSH 0.4.0-rc.2 and Linux web 0.3.0-rc.5](https://img.shields.io/badge/DSH-0.4.0--rc.2%20and%200.3.0--rc.5-brightgreen)](#compatibility)
 
 Session Delete adds the missing delete action to DeepSeek Harness (DSH). Stock DSH only archives sessions. This plugin moves them to a local trash where you can restore them any time. Permanent deletion is a separate, explicit action, and the trash never expires on its own.
 
@@ -27,6 +27,7 @@ Tested DeepSeek Harness versions and the release/branch to use for each:
 
 | DSH version | Release/branch to use | Verification notes |
 |---|---|---|
+| `0.4.0-rc.2` | `main` (package `0.24.3`) | macOS desktop 2026-12-29: syntax checks pass (test files absent); live `/api/dsh-session-delete-api/ping` and `/list` return HTTP 200; row active |
 | `0.4.0-rc.1` | `main`, release `v0.26.5` (package `0.24.3`) | macOS desktop: syntax checks pass; live `/list` route returns 200; workspace environment migration verified |
 | `0.3.0-rc.5` | `linux-0.3` branch, package `0.22.0` (for DSH 0.3 line) | Linux web: live `/ping` and `/list` routes verified |
 
@@ -172,7 +173,7 @@ The old `agent.purge: ask` reads back as in-session confirmation.
 Source of truth: `engines.dsh` and `xrn1997.dshReleases` in `package.json`. This section mirrors them.
 
 - Declared range: `>=0.2.2-rc.2 <0.5.0-0` (prereleases participate in matching). Upgrade DSH first, then update the plugin. Installers before `0.2.1-alpha.4` don't check `engines.dsh`, so a successful install isn't supported.
-- Personal testing on this fork: DSH `0.4.0-rc.1` macOS desktop (syntax checks pass, live `/list` route returns 200, workspace environment migration verified) and DSH `0.3.0-rc.5` Linux web (live `/ping` and `/list` routes verified). Other versions in the declared range were not personally tested here.
+- Personal testing on this fork: DSH `0.4.0-rc.1` and `0.4.0-rc.2` macOS desktop (syntax checks pass; live `/ping` and `/list` routes return 200 on rc.2; workspace environment migration verified on rc.1) and DSH `0.3.0-rc.5` Linux web (live `/ping` and `/list` routes verified). Other versions in the declared range were not personally tested here.
 
 Behavior differences inside the window (by host version, not plugin version):
 
