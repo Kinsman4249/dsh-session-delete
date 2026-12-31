@@ -19,7 +19,7 @@ Package name: `@Kinsman4249/dsh-session-delete` (upstream package `@xrn1997/dsh-
 
 ## Pinning for cybersecurity
 
-This repo pins upstream npm package `@xrn1997/dsh-session-delete@0.24.3` for cybersecurity reasons. The automated tooling chain checks downloaded upstream code to prevent upstream attacks, and the local repo keeps the reviewed version fixed. No local code changes.
+This repo keeps upstream npm package `@xrn1997/dsh-session-delete@0.24.3` pinned (upstream package version `0.24.3`) for cybersecurity reasons. The automated tooling chain checks downloaded upstream code to prevent upstream attacks, and the local repo keeps the reviewed version fixed. No local code changes.
 
 ## DSH compatibility
 
@@ -27,7 +27,7 @@ Tested DeepSeek Harness versions and the release/branch to use for each:
 
 | DSH version | Release/branch to use | Verification notes |
 |---|---|---|
-| `0.4.0-rc.2` | `main` (package `0.24.3`) | macOS desktop 2026-12-29: syntax checks pass (test files absent); live `/api/dsh-session-delete-api/ping` and `/list` return HTTP 200; row active |
+| `0.4.0-rc.2` | `main`, release `v0.26.7` (package `0.26.7`) | macOS desktop 2026-12-29: syntax checks pass (test files absent); live `/api/dsh-session-delete-api/ping` and `/list` return HTTP 200; row active |
 | `0.4.0-rc.1` | `main`, release `v0.26.5` (package `0.24.3`) | macOS desktop: syntax checks pass; live `/list` route returns 200; workspace environment migration verified |
 | `0.3.0-rc.5` | `linux-0.3` branch, package `0.22.0` (for DSH 0.3 line) | Linux web: live `/ping` and `/list` routes verified |
 
