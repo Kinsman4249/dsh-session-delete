@@ -1,6 +1,6 @@
 {
   "name": "@Kinsman4249/dsh-session-delete",
-  "version": "0.26.7",
+  "version": "0.27.0",
   "description": "Clean up sessions in DeepSeek Harness: move them to a recoverable trash, and require confirmation for permanent deletion with no restore path.",
   "type": "module",
   "packageManager": "pnpm@11.25.0",
